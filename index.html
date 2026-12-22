@@ -2,103 +2,167 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'unsafe-inline'; connect-src https://cdn.jsdelivr.net https://storage.googleapis.com; img-src data: blob:; media-src blob:; worker-src blob:; form-action 'none'; base-uri 'none'">
-<title>空手 形トレーナー v0.4</title>
+<title>空手 形トレーナー v0.5</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f0f3f6;color:#192b39;font:16px -apple-system,BlinkMacSystemFont,sans-serif;line-height:1.55}main{max-width:680px;margin:auto;padding:20px 16px 40px}header{padding:10px 0 4px}h1{font-size:27px;line-height:1.25;margin:8px 0}h1 small{font-size:14px;color:#64748b}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}section{background:#fff;border:1px solid #e0e7ed;border-radius:17px;padding:17px;margin:14px 0}small,.muted{color:#526174;font-size:13px}video{width:100%;max-height:260px;min-height:75px;background:#18242f;border-radius:10px}video:not([src]){display:none}button{background:#174c79;color:white;border:0;border-radius:11px;padding:14px;width:100%;font-size:16px;font-weight:700;min-height:44px}button.secondary{background:#e8eff5;color:#174c79}button:disabled{opacity:.5}input[type=file]{max-width:100%;margin:8px 0;font-size:15px}label{display:block;margin:10px 0}progress{width:100%;accent-color:#207b72;height:12px}#score{font-size:50px;font-weight:750;text-align:center;color:#176659;line-height:1.3}#score span{font-size:19px;color:#526174}#status{overflow-wrap:anywhere}#quality{background:#e9f3f0;border-radius:9px;padding:12px}#saved{background:#f2f6f8;border-radius:10px;padding:12px;margin-top:10px}#parts p{display:flex;justify-content:space-between;gap:10px}#tips button{text-align:left;margin:6px 0;font-size:14px}hr{border:0;border-top:1px solid #e0e7ed;margin:16px 0} [hidden]{display:none!important}
+.timeline{display:flex;height:18px;overflow:hidden;border-radius:5px;background:#e7edf1;gap:1px;margin-top:10px}.timeline span{flex:1;min-width:0}.timeline .good{background:#17816c}.timeline .partial{background:#dca327}.timeline .poor{background:#c95747}.axis{display:flex;justify-content:space-between;color:#64748b;font-size:12px}.segment{margin-top:6px;text-align:left;font-size:14px}.caution{background:#fff2db!important;color:#744900}h3{font-size:16px;margin:15px 0 6px}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#526174}.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}select{width:100%;font:inherit;padding:10px;border:1px solid #bccbd6;border-radius:8px;background:white}#parts small{display:block;margin-top:-4px}#score{overflow-wrap:anywhere}
 </style></head><body><main>
-<header><h1>空手 形トレーナー <small>v0.4</small></h1><p>形の正確さ・緩急・キレを、見本と比較。</p><small>動画と骨格データは端末内で処理します。</small></header>
+<header><h1>空手 形トレーナー <small>v0.5</small></h1><p>形の正確さ・緩急・キレを、見本と比較。</p><small>動画と骨格データは端末内で処理します。</small></header>
 <noscript><section>JavaScriptが無効です。GitHub PagesのHTTPS URLをSafariで開いてください。</section></noscript>
 <section><h2>1. 見本動画（100点）</h2><input id="a" type="file" accept="video/*,video/mp4,video/quicktime,.mp4,.mov,.m4v"><p><small id="infoa">MP4・MOV・M4Vを選択</small></p><video id="va" controls playsinline preload="metadata"></video>
 <label><input id="save" type="checkbox" checked> 見本の骨格データを端末に保存する</label>
 <div id="saved" hidden><p id="savedInfo"></p><label><input type="checkbox" id="useSaved"> 保存済みの見本で採点する</label><button type="button" class="secondary" id="deleteSaved">保存済み見本を削除</button><small>保存するのは解析データのみ。動画本体は保存しません。</small></div><small id="cacheState"></small></section>
 <section><h2>2. 練習動画</h2><input id="b" type="file" accept="video/*,video/mp4,video/quicktime,.mp4,.mov,.m4v"><p><small id="infob">MP4・MOV・M4Vを選択</small></p><video id="vb" controls playsinline preload="metadata"></video></section>
-<section><button id="go" disabled>骨格を解析して採点する</button><p id="status" role="status" aria-live="polite">起動中… 反応しない場合はSafariのHTTPS URLで開いてください。</p><progress id="prog" max="1" value="0"></progress><small>AIモデル取得時に通信します。動画・骨格・採点結果の送信処理はありません。解析中は画面を開いたままにしてください。</small></section>
-<section id="result" hidden><h2>見本との一致度</h2><div id="score"></div><p id="mode" class="muted"></p><p id="quality"></p><div id="parts"></div><hr><h2>見直しポイント</h2><div id="tips"></div><small>技のキレは速度変化の近似評価です。打撃力や気迫を測るものではなく、公式審判の採点ではありません。</small></section>
-<section><h2>撮影のコツ</h2><p>見本と同じ方向から全身を撮影し、前後の余分な時間を切り取ってください。鏡像動画は避け、5〜120秒・通常速度・30fps以上を推奨します。MP4（H.264）が最も無難です。</p><small>保存済み見本はSafariのサイトデータに保存され、削除や容量制限で消える場合があります。完全オフライン版ではありません。</small></section>
+<section><h2>3. 採点方法</h2><label for="angle">撮影角度</label><select id="angle"><option value="auto">自動補正（3D骨格優先・おすすめ）</option><option value="2d">見本と同じ方向で撮影（2D比較）</option></select><small>3D補正は身体の向きに対する動作を比較します。実際の演武方向・移動経路は評価できません。3D骨格が不足する場合は2Dに切り替わります。</small><p></p><button id="go" disabled>骨格を解析して採点する</button><p id="status" role="status" aria-live="polite">起動中… 反応しない場合はSafariのHTTPS URLで開いてください。</p><progress id="prog" max="1" value="0"></progress><small>AIモデル取得時に通信します。動画・骨格・採点結果の送信処理はありません。解析中は画面を開いたままにしてください。最大2400サンプルを解析します。切り出し再解析や長時間動画では時間がかかり、細かなキレの評価精度が低下する場合があります。</small></section>
+<section id="diagnostics" hidden><h2>骨格認識状況</h2><div class="legend"><span><b style="background:#17816c"></b>全身良好</span><span><b style="background:#dca327"></b>部分認識</span><span><b style="background:#c95747"></b>認識不足</span></div><div id="diagA"></div><div id="diagB"></div></section><section id="result" hidden><h2 id="resultHeading">見本との一致度</h2><div id="score"></div><p id="mode" class="muted"></p><p id="quality"></p><div id="parts"></div><hr><h2>見直しポイント</h2><div id="tips"></div><small>技のキレは速度変化の近似評価です。打撃力や気迫を測るものではなく、公式審判の採点ではありません。</small></section>
+<section><h2>撮影のコツ</h2><p>横向きで全身を収め、左右にゆっくり追従してください。背景に人が少なく明るい場所がおすすめです。前後の余分な時間を切り取ってください。鏡像動画は避け、3〜600秒（10分）・通常速度・30fps以上を推奨します。MP4（H.264）が最も無難です。</p><small>保存済み見本はSafariのサイトデータに保存され、削除や容量制限で消える場合があります。完全オフライン版ではありません。</small></section>
 </main>
 <script type="module">
-// v0.4 core: dimensionless sampling, noise tolerance, confidence gating.
+// v0.5: raw diagnostics, body-relative 3D, short-gap interpolation, coverage-aware scoring.
 const groups=[[11,13,15,12,14,16],[23,25,27,24,26,28],[11,12,23,24],[11,12,13,14,15,16,23,24,25,26,27,28]];
 const names=['腕・突き・受け','脚・立ち方','上半身の姿勢','全身動作','緩急・リズム','技のキレ（推定）'];
 const weights=[.2,.2,.15,.15,.15,.15], poseWeights=[.3,.3,.2,.2];
-const V=.55, POSE_DEAD=.025, DYN_DEAD=.12, VERSION='v04-grid1';
+const V=.45, ANCHOR=.4, POSE_DEAD=.035, DYN_DEAD=.15, VERSION='v05-crop-world1';
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
-const average=a=>a.reduce((s,x)=>s+x,0)/a.length;
-function sampleCount(duration){return Math.min(1800,Math.max(75,Math.ceil(duration*15)))}
+const average=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const lerp=(a,b,t)=>a+(b-a)*t;
+function sampleCount(duration){return Math.min(2400,Math.max(75,Math.ceil(duration*15)))}
 function sampleTime(i,n,duration){return (i+.5)*duration/n}
-function feature(p,aspect=1){
- if(!p||p.length<33||[11,12,23,24].some(j=>!(p[j].visibility>=V)))return null;
- const cx=(p[23].x+p[24].x)*aspect/2,cy=(p[23].y+p[24].y)/2;
- const s=Math.hypot((p[11].x+p[12].x)*aspect/2-cx,(p[11].y+p[12].y)/2-cy);
- if(!Number.isFinite(s)||s<.025)return null;
- return p.map(q=>[(q.x*aspect-cx)/s,(q.y-cy)/s,q.visibility??0]);
+function finitePoint(p){return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)}
+function conf(p){return finitePoint(p)&&Number.isFinite(p.visibility)?clamp(p.visibility,0,1):0}
+function valid(q){return !!(q&&q[2]>=V&&Number.isFinite(q[0])&&Number.isFinite(q[1])&&Number.isFinite(q[3]))}
+const empty=()=>[0,0,0,0,0];
+function visibleCount(f,g=groups[3]){return g.filter(j=>valid(f?.[j])).length}
+function level(f){const n=visibleCount(f);return n>=9?2:n>=6?1:0}
+function midpoint(p,i,j){return {x:(p[i].x+p[j].x)/2,y:(p[i].y+p[j].y)/2,z:((p[i].z??0)+(p[j].z??0))/2}}
+function normalize2D(p,aspect=1){
+ if(!p||p.length<33)return null;
+ // Require at least one shoulder and one hip on the SAME side; use paired midpoints when reliable.
+ const left=[11,23].every(j=>conf(p[j])>=ANCHOR),right=[12,24].every(j=>conf(p[j])>=ANCHOR);
+ if(!left&&!right)return null;
+ const h=left&&right?midpoint(p,23,24):p[left?23:24],s=left&&right?midpoint(p,11,12):p[left?11:12];
+ const size=Math.hypot((s.x-h.x)*aspect,s.y-h.y);
+ if(!Number.isFinite(size)||size<.009)return null;
+ // Keep a consistent pelvis center if both hips exist. Avoid shifting the center to another hip across frames.
+ const center=finitePoint(p[23])&&finitePoint(p[24])?midpoint(p,23,24):h;
+ if(!finitePoint(center))return null;
+ return p.map(q=>finitePoint(q)?[(q.x-center.x)*aspect/size,(q.y-center.y)/size,conf(q),0,0]:empty());
 }
-function valid(q){return q&&q[2]>=V&&Number.isFinite(q[0])&&Number.isFinite(q[1])}
+function normalize3D(p,w){
+ if(!p||!w||w.length<33||p.length<33)return null;
+ const pt=j=>finitePoint(w[j])&&Number.isFinite(w[j].z);
+ const left=[11,23].every(j=>conf(p[j])>=ANCHOR&&pt(j)),right=[12,24].every(j=>conf(p[j])>=ANCHOR&&pt(j));
+ if(!left&&!right||![23,24].every(pt))return null;
+ const h=midpoint(w,23,24);
+ const s=left&&right?midpoint(w,11,12):w[left?11:12];
+ const base=left&&right?h:w[left?23:24];
+ const size=Math.hypot(s.x-base.x,s.y-base.y,s.z-base.z);
+ if(!Number.isFinite(size)||size<.05)return null;
+ // Remove camera-relative yaw, using pelvis left/right direction (shoulders as fallback).
+ let x=w[24].x-w[23].x,z=w[24].z-w[23].z;
+ const hips=[23,24].every(j=>conf(p[j])>=ANCHOR),shoulders=[11,12].every(j=>conf(p[j])>=ANCHOR&&pt(j));
+ if(!hips||Math.hypot(x,z)<.04){if(!shoulders)return null;x=w[12].x-w[11].x;z=w[12].z-w[11].z}
+ const mag=Math.hypot(x,z);if(mag<.025)return null;
+ x/=mag;z/=mag;
+ return w.map((q,j)=>{if(!pt(j))return empty();const dx=q.x-h.x,dz=q.z-h.z;
+ return [(dx*x+dz*z)/size,(q.y-h.y)/size,Math.min(conf(p[j]),Number.isFinite(q.visibility)?conf(q):conf(p[j])),(-dx*z+dz*x)/size,0]});
+}
+function stats(seq,key='f'){
+ const levels=seq.map(r=>level(r[key]));return {full:levels.filter(x=>x===2).length/seq.length,usable:levels.filter(x=>x>0).length/seq.length,levels};
+}
+function chooseSpace(a,b,prefer3D=true){
+ const aw=stats(a,'w'),bw=stats(b,'w'),af=stats(a),bf=stats(b);
+ // A 3D fallback is only valid when BOTH sequences have comparable 3D coverage.
+ return prefer3D&&Math.min(aw.usable,bw.usable)>=.4&&Math.min(aw.usable,bw.usable)>=Math.min(af.usable,bf.usable)-.1?'w':'f';
+}
 function costs(a,b){
- return groups.map(g=>{let sum=0,n=0;for(const j of g){if(!valid(a?.[j])||!valid(b?.[j]))continue;
- sum+=Math.min(2,Math.max(0,Math.hypot(a[j][0]-b[j][0],a[j][1]-b[j][1])-POSE_DEAD));n++}
+ return groups.map(g=>{let sum=0,n=0;for(const j of g){const x=a?.[j],y=b?.[j];if(!valid(x)||!valid(y))continue;
+ sum+=Math.min(2,Math.max(0,Math.hypot(x[0]-y[0],x[1]-y[1],x[3]-y[3])-POSE_DEAD));n++}
  return n>=Math.ceil(g.length*.6)?sum/n:null});
 }
-function quality(seq){
- return seq.filter(r=>r.f&&groups[3].filter(j=>valid(r.f[j])).length>=9).length/seq.length;
-}
-function smooth(seq){
- // Fixed sampling grid; short symmetric smoothing before differentiating. No frame dropping.
- return seq.map((r,i)=>({t:r.t,f:r.f?.map((q,j)=>{
- if(!valid(q))return [0,0,0];
- let x=0,y=0,w=0;for(let k=-2;k<=2;k++){const p=seq[i+k]?.f?.[j];if(!valid(p))continue;const z=3-Math.abs(k);x+=p[0]*z;y+=p[1]*z;w+=z}
- return [x/w,y/w,q[2]];
- })??null}));
+function prepare(seq,key){
+ const a=seq.map(r=>({t:r.t,f:r[key]?.map(q=>valid(q)?q.slice():empty())??Array.from({length:33},empty)}));
+ // Fill at most TWO adjacent missing samples, never bridge more than 0.35 seconds between observed endpoints.
+ let filled=0;
+ for(let j=0;j<33;j++){
+ let i=0;while(i<a.length){if(valid(a[i].f[j])){i++;continue}const lo=i-1;while(i<a.length&&!valid(a[i].f[j]))i++;const hi=i;
+ if(lo<0||hi>=a.length||hi-lo-1>2||a[hi].t-a[lo].t>.350001)continue;
+ for(let k=lo+1;k<hi;k++){const t=(a[k].t-a[lo].t)/(a[hi].t-a[lo].t),x=a[lo].f[j],y=a[hi].f[j];
+ a[k].f[j]=[lerp(x[0],y[0],t),lerp(x[1],y[1],t),Math.min(x[2],y[2]),lerp(x[3],y[3],t),1];filled++}
+ }}
+ const out=a.map((r,i)=>({t:r.t,f:r.f.map((q,j)=>{
+ if(!valid(q))return empty();
+ let x=0,y=0,z=0,w=0,interpolated=q[4]||0;
+ for(let k=-2;k<=2;k++){const p=a[i+k]?.f[j];if(!valid(p))continue;const weight=3-Math.abs(k);x+=p[0]*weight;y+=p[1]*weight;z+=p[3]*weight;w+=weight;interpolated=Math.max(interpolated,p[4]||0)}
+ return [x/w,y/w,q[2],z/w,interpolated];
+ })}));
+ return {seq:out,filled};
 }
 function dynamicVectors(seq){
  const ids=[13,14,15,16,25,26,27,28],n=seq.length,dt=1/n;
  return seq.map((r,i)=>ids.map(j=>{
- const a=seq[i-1]?.f?.[j],b=r.f?.[j],c=seq[i+1]?.f?.[j];if(!valid(a)||!valid(b)||!valid(c))return null;
- return [Math.hypot(c[0]-a[0],c[1]-a[1])/(2*dt), Math.hypot(c[0]-2*b[0]+a[0],c[1]-2*b[1]+a[1])/(dt*dt)];
+ const a=seq[i-1]?.f?.[j],b=r.f?.[j],c=seq[i+1]?.f?.[j];
+ if(!valid(a)||!valid(b)||!valid(c)||a[4]||b[4]||c[4])return null;
+ return [Math.hypot(c[0]-a[0],c[1]-a[1],c[3]-a[3])/(2*dt), Math.hypot(c[0]-2*b[0]+a[0],c[1]-2*b[1]+a[1],c[3]-2*b[3]+a[3])/(dt*dt)];
  }));
 }
 function rhythm(a,b){
- if(a.length!==b.length)throw Error('解析グリッドが一致しません');
- const A=dynamicVectors(a),B=dynamicVectors(b),rows=[];
- for(let i=1;i<A.length-1;i++){
- const pairs=A[i].map((x,j)=>x&&B[i][j]?[x,B[i][j]]:null).filter(Boolean);
- if(pairs.length>=5)rows.push(pairs);
- }
- if(rows.length<(a.length-2)*.7)throw Error('緩急・キレの比較に必要な骨格情報が不足しています');
- // Compare at the same relative performance time, not time-warped poses.
+ const A=dynamicVectors(a),B=a===b?A:dynamicVectors(b),rows=[];
+ for(let i=1;i<A.length-1;i++){const pairs=A[i].map((x,j)=>x&&B[i][j]?[x,B[i][j]]:null).filter(Boolean);if(pairs.length>=4)rows.push(pairs)}
+ const coverage=rows.length/Math.max(1,a.length-2);
  return [0,1].map(k=>{
- const ref=rows.map(p=>average(p.map(x=>x[0][k])));
- const trial=rows.map(p=>average(p.map(x=>x[1][k])));
+ if(coverage<.4)return {score:null,coverage};
+ const ref=rows.map(p=>average(p.map(x=>x[0][k]))),trial=rows.map(p=>average(p.map(x=>x[1][k])));
  const scale=Math.max(k===0?.15:1,average(ref));
  const loss=average(ref.map((x,i)=>Math.min(3,Math.max(0,Math.abs(x-trial[i])/scale-DYN_DEAD))));
- return 100*Math.exp(-loss);
+ return {score:100*Math.exp(-loss),coverage};
  });
 }
-function compare(a,b){
+function poseScores(path,n){
+ return groups.map((_,g)=>{
+ // Unique coverage of both sequences prevents one observable frame being used repeatedly.
+ const vals=[],aa=new Set(),bb=new Set(),byA=new Map(),byB=new Map();
+ for(const p of path){const v=p.c[g];if(v===null)continue;aa.add(p.i);bb.add(p.j);vals.push(v);
+ if(!byA.has(p.i))byA.set(p.i,[]);if(!byB.has(p.j))byB.set(p.j,[]);byA.get(p.i).push(v);byB.get(p.j).push(v)}
+ const coverage=Math.min(aa.size,bb.size)/n;
+ if(coverage<.4)return {score:null,coverage};
+ const loss=(average([...byA.values()].map(average))+average([...byB.values()].map(average)))/2;
+ return {score:100*Math.exp(-1.4*loss),coverage};
+ });
+}
+async function compare(a,b){
  if(a.length!==b.length)throw Error('解析グリッドが一致しません');
  const n=a.length;
- if(a===b){const path=a.map(r=>({t:r.t,ref:r.t,c:costs(r.f,r.f)}));return {path,scores:poseScores(path)}}
- const w=n+1,d=new Float64Array(w*w).fill(Infinity),prev=new Uint8Array(d.length);d[0]=0;
- for(let i=1;i<=n;i++)for(let j=Math.max(1,i-Math.ceil(n*.25));j<=Math.min(n,i+Math.ceil(n*.25));j++){
- const k=i*w+j,c=costs(a[i-1].f,b[j-1].f).reduce((s,x,g)=>s+(x===null?1.5:x)*poseWeights[g],0);
- const diagonal=d[k-w-1],up=d[k-w]+.04,left=d[k-1]+.04;
+ if(a===b){const path=a.map((r,i)=>({i,j:i,t:r.t,ref:r.t,c:costs(r.f,r.f)}));return {path,items:poseScores(path,n)}}
+ // Keep DTW predecessor bytes only; two rolling cost rows. Yield to Safari periodically.
+ const w=n+1,band=Math.ceil(n*.25),prev=new Uint8Array(w*w);
+ let prior=new Float64Array(w).fill(Infinity),row=new Float64Array(w);prior[0]=0;
+ for(let i=1;i<=n;i++){
+ row.fill(Infinity);
+ for(let j=Math.max(1,i-band);j<=Math.min(n,i+band);j++){
+ const vals=costs(a[i-1].f,b[j-1].f),c=vals.reduce((s,x,g)=>s+(x===null?.65:x)*poseWeights[g],0);
+ const diagonal=prior[j-1],up=prior[j]+.04,left=row[j-1]+.04;
  const q=diagonal<=up&&diagonal<=left?0:up<=left?1:2;
- d[k]=c+(q===0?diagonal:q===1?up:left);prev[k]=q;
+ row[j]=c+(q===0?diagonal:q===1?up:left);prev[i*w+j]=q;
  }
- if(!Number.isFinite(d[n*w+n]))throw Error('動作の対応付けに失敗しました');
+ [prior,row]=[row,prior];if(i%32===0)await new Promise(r=>setTimeout(r,0));
+ }
+ if(!Number.isFinite(prior[n]))throw Error('動作の対応付けに失敗しました');
  let i=n,j=n;const path=[];
- while(i&&j){const c=costs(a[i-1].f,b[j-1].f);path.push({t:b[j-1].t,ref:a[i-1].t,c});const q=prev[i*w+j];if(q!==2)i--;if(q!==1)j--}
- return {path,scores:poseScores(path)};
+ while(i&&j){const c=costs(a[i-1].f,b[j-1].f);path.push({i:i-1,j:j-1,t:b[j-1].t,ref:a[i-1].t,c});const q=prev[i*w+j];if(q!==2)i--;if(q!==1)j--}
+ return {path,items:poseScores(path,n)};
 }
-function poseScores(path){return groups.map((_,g)=>{const vals=path.map(p=>p.c[g]).filter(x=>x!==null);if(vals.length<path.length*.8)throw Error(names[g]+'の比較に必要な骨格情報が不足しています');return 100*Math.exp(-1.4*average(vals))})
-}
-function judge(a,b,same=false){
- const qa=quality(a),qb=quality(b);if(Math.min(qa,qb)<.8)throw Error('骨格認識率が80%未満です。全身が映る動画で再試行してください。');
- const A=smooth(a),B=same?A:smooth(b);
- // Even an exact file must pass the confidence gates before reporting 100.
- const {scores,path}=compare(A,B);scores.push(...rhythm(A,B));
- const raw=same?names.map(()=>100):scores;
- return {scores:raw.map(Math.round),total:Math.round(raw.reduce((s,x,i)=>s+x*weights[i],0)),path,qa,qb,same};
+async function judge(a,b,same=false,prefer3D=true){
+ const ka=stats(a),kb=stats(b);if(Math.min(ka.usable,kb.usable)<.4)throw Error('部分骨格認識率が40%未満です。下の認識状況を確認してください');
+ const key=chooseSpace(a,b,prefer3D),A=prepare(a,key),B=same?A:prepare(b,key);
+ const {items,path}=await compare(A.seq,B.seq);items.push(...rhythm(A.seq,B.seq));
+ const totalWeight=items.reduce((s,x,i)=>s+(x.score===null?0:weights[i]),0);
+ const coverage=items.reduce((s,x,i)=>s+x.coverage*weights[i],0);
+ const full=Math.min(ka.full,kb.full),usable=Math.min(ka.usable,kb.usable);
+ const enough=totalWeight>=.70-1e-9&&items.slice(0,4).filter(x=>x.score!==null).length>=2;
+ const total=same&&enough?100:enough?Math.round(items.reduce((s,x,i)=>s+(x.score??0)*weights[i],0)/totalWeight):null;
+ const trust=total===null?'採点保留':full>=.8&&coverage>=.8&&totalWeight>.999?'通常評価':usable>=.6&&coverage>=.6?'注意付き評価':'参考評価';
+ return {items:items.map(x=>({...x,score:x.score===null?null:Math.round(same?100:x.score)})),total,path,qa:ka,qb:kb,coverage,totalWeight,same,trust,key,filled:A.filled+(same?0:B.filled)};
 }
 // SHA-256 of ordered SHA-256 digests of ALL 4 MiB chunks and the size.
 // File contents never leave this device; avoids loading a large movie in one buffer.
@@ -123,16 +187,17 @@ async function cache(op,value){
  const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('reference',op==='get'?'readonly':'readwrite'),s=tx.objectStore('reference');const r=op==='get'?s.get('latest'):op==='put'?s.put(value,'latest'):s.delete('latest');tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('保存が中断されました'))});
 }
 function showSaved(r){
- savedRecord=r&&r.version===VERSION&&Array.isArray(r.seq)&&r.seq.length===sampleCount(r.duration)?r:null;
+ savedRecord=r&&r.version===VERSION&&Number.isFinite(r.duration)&&r.duration>=3&&r.duration<=600&&Array.isArray(r.seq)&&r.seq.length===sampleCount(r.duration)?r:null;
  $('saved').hidden=!savedRecord;
  if(savedRecord)$('savedInfo').textContent='保存済み：'+savedRecord.name+'（'+savedRecord.duration.toFixed(1)+'秒）';
- else $('useSaved').checked=false;
+ else {$('useSaved').checked=false;if(r)$('cacheState').textContent='旧バージョンの見本データが残っています。v0.5の3D補正を使うため、見本動画を再登録してください。';}
 }
 $('deleteSaved').onclick=async()=>{try{await cache('delete');showSaved(null);$('cacheState').textContent='保存済み見本を削除しました';$('result').hidden=true}catch(e){$('cacheState').textContent='削除できませんでした：'+e.message}};
-$('useSaved').onchange=()=>{$('result').hidden=true};
+$('useSaved').onchange=()=>{$('result').hidden=true;$('diagnostics').hidden=true};
+$('angle').onchange=()=>{$('result').hidden=true};
 for(const [i,v] of [['a','va'],['b','vb']]){
  const input=$(i),video=$(v),info=$('info'+i);
- input.onchange=()=>{video.pause();video.removeAttribute('src');video.load();if(urls[i])URL.revokeObjectURL(urls[i]);delete urls[i];$('result').hidden=true;if(i==='a')$('useSaved').checked=false;
+ input.onchange=()=>{video.pause();video.removeAttribute('src');video.load();if(urls[i])URL.revokeObjectURL(urls[i]);delete urls[i];$('result').hidden=true;$('diagnostics').hidden=true;if(i==='a')$('useSaved').checked=false;
  const f=input.files[0];if(!f){info.textContent='動画を選択してください';return}info.textContent=f.name+'：読み込み中…';video.src=urls[i]=URL.createObjectURL(f);video.load()};
  video.addEventListener('loadedmetadata',()=>{info.textContent=(input.files[0]?.name||'動画')+'：'+video.duration.toFixed(1)+'秒 / '+video.videoWidth+'×'+video.videoHeight});
  video.addEventListener('error',()=>{if(input.files[0])info.textContent='再生できません。MP4（H.264）に変換して再試行してください。'});
@@ -144,7 +209,7 @@ function waitVideo(v,events,condition,timeout=15000){return new Promise((resolve
  function bad(){cleanup();reject(Error('動画の読み込みに失敗しました。MP4（H.264）をお試しください'))}
  events.forEach(e=>v.addEventListener(e,check));v.addEventListener('error',bad);timer=setTimeout(bad,timeout);check();
 })}
-async function ready(v){await waitVideo(v,['loadedmetadata','loadeddata'],()=>v.readyState>=1);if(!Number.isFinite(v.duration)||v.duration<5||v.duration>120)throw Error('動画は5〜120秒にしてください')}
+async function ready(v){await waitVideo(v,['loadedmetadata','loadeddata'],()=>v.readyState>=1);if(!Number.isFinite(v.duration)||v.duration<3||v.duration>600)throw Error('動画は3〜600秒（10分）にしてください')}
 async function seek(v,t){
  if(Math.abs(v.currentTime-t)<.0001&&!v.seeking&&v.readyState>=2)return;
  v.currentTime=t;await waitVideo(v,['seeked','loadeddata','canplay','timeupdate'],()=>!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)<.05,12000);
@@ -154,55 +219,155 @@ async function ensureModel(){
  if(model)return; $('status').textContent='AIモデルを準備中…';
  const {FilesetResolver,PoseLandmarker}=await withTimeout(import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm'),60000,'AIライブラリの取得がタイムアウトしました。通信を確認してください');
  const files=await withTimeout(FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'),60000,'AI実行環境の準備がタイムアウトしました');
- model=await withTimeout(PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'CPU'},runningMode:'IMAGE',numPoses:1}),90000,'AIモデルの準備がタイムアウトしました');
+ model=await withTimeout(PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'CPU'},runningMode:'IMAGE',numPoses:2,minPoseDetectionConfidence:.35,minPosePresenceConfidence:.35}),90000,'AIモデルの準備がタイムアウトしました');
+}
+function boxOf(p){
+ const pts=[0,11,12,13,14,15,16,23,24,25,26,27,28,29,30,31,32].map(j=>p?.[j]).filter(q=>conf(q)>=.35&&q.x>=-.05&&q.x<=1.05&&q.y>=-.05&&q.y<=1.05);
+ if(pts.length<5)return null;
+ const minX=Math.min(...pts.map(q=>q.x)),maxX=Math.max(...pts.map(q=>q.x)),minY=Math.min(...pts.map(q=>q.y)),maxY=Math.max(...pts.map(q=>q.y));
+ return {x:(minX+maxX)/2,y:(minY+maxY)/2,w:Math.max(.035,maxX-minX),h:Math.max(.035,maxY-minY)};
+}
+function cropAround(b){
+ const w=clamp(b.w*1.8,.20,1),h=clamp(b.h*1.6,.20,1);
+ return {x:clamp(b.x-w/2,0,1-w),y:clamp(b.y-h/2,0,1-h),w,h};
+}
+function globalPoints(p,r){
+ return p.map(q=>{
+ const x=r.x+q.x*r.w,y=r.y+q.y*r.h;
+ // Do not mark estimates outside the crop or the original video as observed.
+ const ok=finitePoint(q)&&q.x>=0&&q.x<=1&&q.y>=0&&q.y<=1&&x>=0&&x<=1&&y>=0&&y<=1;
+ return {...q,x,y,visibility:ok?conf(q):0};
+ });
+}
+function rankCandidate(c,last){
+ const count=visibleCount(c.f),q=average(groups[3].map(j=>c.f?.[j]?.[2]??0));
+ if(!c.box||count<4)return -Infinity;
+ const b=c.box;
+ if(last){
+ const d=Math.hypot((b.x-last.x)/Math.max(.13,last.w),(b.y-last.y)/Math.max(.16,last.h));
+ if(d>2.5)return -Infinity;
+ const size=Math.abs(Math.log(Math.max(.04,b.h)/Math.max(.04,last.h)));
+ return count+q*2-d*2-size*.8;
+ }
+ return count+q*2+Math.min(1,b.h)*3-Math.hypot(b.x-.5,b.y-.5)*2;
 }
 async function extract(v,label,n,start,end){
- await ready(v);v.pause();await ensureModel();const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
- const scale=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight));canvas.width=Math.max(1,Math.round(v.videoWidth*scale));canvas.height=Math.max(1,Math.round(v.videoHeight*scale));
- const out=[];try{for(let i=0;i<n;i++){
- const t=sampleTime(i,n,v.duration);await seek(v,t);ctx.drawImage(v,0,0,canvas.width,canvas.height);
- const r=model.detect(canvas);out.push({t,f:feature(r.landmarks[0],canvas.width/canvas.height)});
- $('status').textContent=label+'を解析中 '+(i+1)+' / '+n;$('prog').value=start+(end-start)*(i+1)/n;
- if(i%4===0)await new Promise(r=>setTimeout(r,0));
+ await ready(v);v.pause();await ensureModel();
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('動画の画像処理を開始できません');
+ const aspect=v.videoWidth/v.videoHeight,full={x:0,y:0,w:1,h:1};
+ const out=[];let last=null,miss=0,retries=0,recovered=0;
+ function detect(rect){
+ const sw=rect.w*v.videoWidth,sh=rect.h*v.videoHeight,ratio=Math.min(1,960/Math.max(sw,sh));
+ const cw=Math.max(1,Math.round(sw*ratio)),ch=Math.max(1,Math.round(sh*ratio));
+ if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+ ctx.drawImage(v,rect.x*v.videoWidth,rect.y*v.videoHeight,sw,sh,0,0,cw,ch);
+ const r=model.detect(canvas);
+ return (r.landmarks??[]).map((p,j)=>{
+ const points=globalPoints(p,rect),f=normalize2D(points,aspect),w=normalize3D(points,r.worldLandmarks?.[j]),box=boxOf(points);
+ return {f,w,box};
+ });
+ }
+ function best(candidates,target){let score=-Infinity,pick=null;for(const c of candidates){const s=rankCandidate(c,target);if(s>score){score=s;pick=c}}return pick}
+ try{for(let i=0;i<n;i++){
+ const t=sampleTime(i,n,v.duration);await seek(v,t);
+ const target=miss<Math.max(4,Math.ceil(n/v.duration))?last:null;
+ // Start from a wider image to establish the subject. When distant/poorly visible, crop ORIGINAL pixels.
+ let c=best(detect(full),target),initialLevel=level(c?.f),attempted=false;
+ if((!c||initialLevel<2||c.box.h<.37)&& (target||c?.box)){
+ const crop=cropAround(target||c.box);
+ if(crop.w*crop.h<.92){attempted=true;const d=best(detect(crop),target||c.box);if(d&&(!c||rankCandidate(d,target||c.box)>rankCandidate(c,target||c.box)))c=d}
+ }
+ // If even the full frame misses the subject, periodically search overlapping subregions.
+ if((!c||level(c.f)===0)&&!target&&(i===0||i%8===0)){
+ const tiles=aspect>=1?[{x:0,y:.04,w:.62,h:.92},{x:.38,y:.04,w:.62,h:.92}]:[{x:.04,y:0,w:.92,h:.62},{x:.04,y:.38,w:.92,h:.62}];
+ const candidates=[];if(c)candidates.push(c);
+ for(const rect of tiles){attempted=true;candidates.push(...detect(rect))}
+ c=best(candidates,null);
+ }
+ if(attempted){retries++;if(level(c?.f)>initialLevel)recovered++}
+ if(c&&level(c.f)>0){last=c.box;miss=0}else miss++;
+ out.push({t,f:c?.f??null,w:c?.w??null,retry:attempted,recovered:attempted&&level(c?.f)>initialLevel});
+ $('status').textContent=label+'を解析中 '+(i+1)+' / '+n+'（切り出し再解析 '+retries+'回）';
+ $('prog').value=start+(end-start)*(i+1)/n;
+ if(i%3===0)await new Promise(r=>setTimeout(r,0));
  }}finally{canvas.width=canvas.height=1}
- if(quality(out)<.8)throw Error(label+'の骨格認識率が80%未満です。全身が映るよう撮影してください。');return out;
+ return out;
+}
+function formatTime(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')}
+function showDiagnostics(seq,id,label,preview){
+ const target=$(id);target.replaceChildren();$('diagnostics').hidden=false;
+ const q=stats(seq),duration=seq.length>1?(seq[1].t-seq[0].t)*seq.length:0;
+ const h=document.createElement('h3');h.textContent=label+'の骨格認識状況';target.append(h);
+ const p=document.createElement('p');p.textContent='全身 '+Math.round(q.full*100)+'% ／ 部分以上 '+Math.round(q.usable*100)+'%';target.append(p);
+ const r=document.createElement('small');r.textContent='自動切り出し '+seq.filter(x=>x.retry).length+'フレーム ／ 認識状態が改善 '+seq.filter(x=>x.recovered).length+'フレーム';target.append(r);
+ const bar=document.createElement('div');bar.className='timeline';bar.setAttribute('role','img');bar.setAttribute('aria-label',label+'の認識状況。緑は全身、黄は部分、赤は不足');
+ const bins=Math.min(90,seq.length);
+ for(let i=0;i<bins;i++){
+ const lo=Math.floor(i*seq.length/bins),hi=Math.floor((i+1)*seq.length/bins),chunk=q.levels.slice(lo,hi),s=document.createElement('span');
+ const good=chunk.filter(x=>x===2).length/chunk.length,usable=chunk.filter(x=>x>0).length/chunk.length;
+ s.className=good>=.8?'good':usable>=.6?'partial':'poor';s.title=formatTime(seq[lo].t)+'〜'+formatTime(seq[hi-1].t);bar.append(s);
+ }
+ target.append(bar);
+ const axis=document.createElement('div');axis.className='axis';axis.textContent='0:00';const e=document.createElement('span');e.textContent=formatTime(duration);axis.append(e);target.append(axis);
+ // Identify continuous weak periods, sorted by length. Jump to their original timestamp.
+ const intervals=[];for(let i=0;i<q.levels.length;){if(q.levels[i]===2){i++;continue}let start=i;while(i<q.levels.length&&q.levels[i]!==2)i++;intervals.push({start:seq[start].t,end:seq[i-1].t,count:i-start})}
+ intervals.sort((a,b)=>b.count-a.count);
+ const hint=document.createElement('p');hint.className='muted';hint.textContent=intervals.length?'認識しにくかった主な区間（長い順）':'全サンプルで全身条件を満たしました。';target.append(hint);
+ for(const it of intervals.slice(0,4)){
+ const b=document.createElement(preview?'button':'p');b.className=preview?'secondary segment':'muted';b.textContent=formatTime(it.start)+'〜'+formatTime(it.end)+'（'+it.count+'サンプル）'+(preview?'　確認する':'');
+ if(preview)b.onclick=()=>{const v=$(preview);v.pause();v.currentTime=it.start;v.scrollIntoView({behavior:'smooth',block:'center'})};target.append(b);
+ }
+ const count=document.createElement('small');count.textContent='認識しやすさは推定値です。全身＝主要12点中9点以上、部分＝6点以上。';target.append(count);
 }
 function render(result,refPreview){
- $('score').replaceChildren(document.createTextNode(result.total+' '));const span=document.createElement('span');span.textContent='/ 100';$('score').append(span);
- $('mode').textContent=result.same?'同一ファイル（全内容のハッシュ一致）：認識品質を確認したうえで100点。':'動作・緩急・キレの一致度（全体の所要時間は減点対象外）。';
- $('quality').textContent='骨格認識率：見本 '+Math.round(result.qa*100)+'% ／ 練習 '+Math.round(result.qb*100)+'%';
- if(Math.min(result.qa,result.qb)<.95)$('quality').textContent+='。見えない部位があるため参考値です。';
- $('parts').replaceChildren();result.scores.forEach((s,i)=>{const p=document.createElement('p'),a=document.createElement('span'),b=document.createElement('strong'),bar=document.createElement('progress');a.textContent=names[i]+'（'+Math.round(weights[i]*100)+'点配分）';b.textContent=s+'点';p.append(a,b);bar.max=100;bar.value=s;$('parts').append(p,bar)});
+ $('resultHeading').textContent=result.trust==='通常評価'?'見本との一致度':result.total===null?'評価項目が不足しています':'参考得点（認識できた範囲）';
+ $('score').replaceChildren(document.createTextNode(result.total===null?'採点保留':result.total+' '));
+ if(result.total!==null){const span=document.createElement('span');span.textContent='/ 100';$('score').append(span)}
+ $('mode').textContent=result.same&&result.total!==null?'同一ファイル（全内容一致）：100点。認識できなかった項目は評価外。':result.key==='w'?'3D骨格で撮影方向の違いを軽減（身体に対する手足の位置を比較）。':'2D骨格で比較（撮影方向の違いは補正できません）。';
+ const q=$('quality');q.className=result.trust==='通常評価'?'':'caution';
+ q.textContent=result.trust+'｜比較カバー率 '+Math.round(result.coverage*100)+'% ／ 評価できた配点 '+Math.round(result.totalWeight*100)+'点分。';
+ if(result.total===null)q.textContent+=' 評価項目が不足しているため、総合得点は表示しません。';
+ else if(result.trust!=='通常評価')q.textContent+=' 見えている動作のみで計算した参考得点です。';
+ if(result.filled)q.textContent+=' 短時間の骨格欠損を'+result.filled+'関節サンプル補間（緩急・キレでは補間部分を除外）。';
+ $('parts').replaceChildren();result.items.forEach((it,i)=>{
+ const p=document.createElement('p'),a=document.createElement('span'),b=document.createElement('strong'),bar=document.createElement('progress');
+ a.textContent=names[i]+'（'+Math.round(weights[i]*100)+'点配分）';
+ b.textContent=it.score===null?'評価外':it.score+'点';p.append(a,b);$('parts').append(p);
+ const c=document.createElement('small');c.textContent='比較可能 '+Math.round(it.coverage*100)+'%';$('parts').append(c);
+ if(it.score!==null){bar.max=100;bar.value=it.score;$('parts').append(bar)}
+ });
  $('tips').replaceChildren();const used=[];
  if(!result.same){const ranked=result.path.map(p=>({...p,max:Math.max(0,...p.c.filter(x=>x!==null))})).filter(p=>p.max>.04).sort((a,b)=>b.max-a.max);
  for(const p of ranked){if(used.some(t=>Math.abs(t-p.t)<2))continue;const g=p.c.indexOf(p.max),button=document.createElement('button');button.className='secondary';button.textContent='練習 '+p.t.toFixed(1)+'秒（見本 '+p.ref.toFixed(1)+'秒）：'+names[g]+'を見直す';button.onclick=()=>{$('vb').pause();$('vb').currentTime=p.t;if(refPreview){$('va').pause();$('va').currentTime=p.ref}$('vb').scrollIntoView({behavior:'smooth',block:'center'})};$('tips').append(button);used.push(p.t);if(used.length===3)break}
  }
- if(!used.length)$('tips').textContent=result.same?'同じ動画のため、見直し箇所はありません。':'姿勢の大きな差は検出されませんでした。緩急・キレの得点も確認してください。';
+ if(!used.length)$('tips').textContent=result.same?'同じ動画のため、見直し箇所はありません。':'比較できた姿勢の中から大きな差は検出されませんでした。認識状況と緩急・キレも確認してください。';
  if(!refPreview&&!result.same){const p=document.createElement('p');p.className='muted';p.textContent='保存済みの骨格を使用中。見本動画を再生するには同じ見本ファイルを選択してください。';$('tips').append(p)}
  $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth'});
 }
 $('go').onclick=async()=>{
  const use=$('useSaved').checked&&savedRecord,fa=$('a').files[0],fb=$('b').files[0];
  if((!use&&!fa)||!fb){$('status').textContent='見本と練習動画を選択してください';return}
- const controls=['go','a','b','save','useSaved','deleteSaved'];controls.forEach(x=>$(x).disabled=true);$('result').hidden=true;$('prog').value=0;
+ const controls=['go','a','b','save','useSaved','deleteSaved','angle'];controls.forEach(x=>$(x).disabled=true);$('result').hidden=true;$('diagnostics').hidden=true;$('diagA').replaceChildren();$('diagB').replaceChildren();$('prog').value=0;
  try{
  await ready($('vb'));if(!use)await ready($('va'));
  $('status').textContent='ファイル内容の一致を確認中…';
- const ha=use?savedRecord.hash:await fingerprint(fa),hb=await fingerprint(fb),same=ha===hb;
+ const ha=use?savedRecord.hash:await fingerprint(fa,x=>{$('status').textContent='見本のファイル確認 '+Math.round(x*100)+'%'}),hb=await fingerprint(fb,x=>{$('status').textContent='練習のファイル確認 '+Math.round(x*100)+'%'}),same=ha===hb;
  const duration=use?savedRecord.duration:$('va').duration,n=sampleCount(duration);
  let record=use?savedRecord:(savedRecord?.hash===ha?savedRecord:null);
  let a=record?record.seq:await extract($('va'),'見本',n,0,.5);
  if(a.length!==n)throw Error('保存済み見本の形式が異なります。再登録してください');
- // Confidence validation even before writing the reference cache.
- judge(a,a,true);
- if(!use&&$('save').checked){
+ showDiagnostics(a,'diagA','見本',use?null:'va');
+ if(stats(a).usable<.4)throw Error('見本の部分骨格認識率が40%未満です。認識状況を確認してください。');
+ const self=await judge(a,a,true,$('angle').value==='auto');
+ if(!use&&$('save').checked&&self.total!==null){
  try{record={version:VERSION,hash:ha,name:fa.name,duration,seq:a};await cache('put',record);showSaved(record);$('cacheState').textContent='見本の骨格を端末に保存しました。'}catch(e){$('cacheState').textContent='保存できませんでした。今回の採点は続行します。'}
  }
  $('prog').value=.5;
  const b=same?a:await extract($('vb'),'練習',n,.5,.95);
+ showDiagnostics(b,'diagB','練習','vb');
  $('status').textContent='採点中…';await new Promise(r=>setTimeout(r,30));
- const r=judge(a,b,same);render(r,!use);$('prog').value=1;$('status').textContent='解析完了';
- }catch(e){$('status').textContent='採点できませんでした：'+(e.message||String(e))}
+ const r=await judge(a,b,same,$('angle').value==='auto');render(r,!use);$('prog').value=1;$('status').textContent=r.total===null?'解析完了（総合得点は保留）':'解析完了';
+ }catch(e){$('status').textContent='採点できませんでした：'+(e.message||String(e));if(!$('diagnostics').hidden)$('diagnostics').scrollIntoView({behavior:'smooth'});}
  finally{controls.forEach(x=>$(x).disabled=false)}
 };
 $('go').disabled=false;$('status').textContent='見本と練習動画を選択してください。';
