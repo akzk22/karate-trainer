@@ -2,25 +2,26 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'unsafe-inline'; connect-src https://cdn.jsdelivr.net https://storage.googleapis.com; img-src data: blob:; media-src blob:; worker-src blob:; form-action 'none'; base-uri 'none'">
-<title>空手 形トレーナー v0.6</title>
+<title>空手 形トレーナー v0.7</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f0f3f6;color:#192b39;font:16px -apple-system,BlinkMacSystemFont,sans-serif;line-height:1.55}main{max-width:680px;margin:auto;padding:20px 16px 40px}header{padding:10px 0 4px}h1{font-size:27px;line-height:1.25;margin:8px 0}h1 small{font-size:14px;color:#64748b}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}section{background:#fff;border:1px solid #e0e7ed;border-radius:17px;padding:17px;margin:14px 0}small,.muted{color:#526174;font-size:13px}video{width:100%;max-height:260px;min-height:75px;background:#18242f;border-radius:10px}video:not([src]){display:none}button{background:#174c79;color:white;border:0;border-radius:11px;padding:14px;width:100%;font-size:16px;font-weight:700;min-height:44px}button.secondary{background:#e8eff5;color:#174c79}button:disabled{opacity:.5}input[type=file]{max-width:100%;margin:8px 0;font-size:15px}label{display:block;margin:10px 0}progress{width:100%;accent-color:#207b72;height:12px}#score{font-size:50px;font-weight:750;text-align:center;color:#176659;line-height:1.3}#score span{font-size:19px;color:#526174}#status{overflow-wrap:anywhere}#quality{background:#e9f3f0;border-radius:9px;padding:12px}#saved{background:#f2f6f8;border-radius:10px;padding:12px;margin-top:10px}#parts p{display:flex;justify-content:space-between;gap:10px}#tips button{text-align:left;margin:6px 0;font-size:14px}hr{border:0;border-top:1px solid #e0e7ed;margin:16px 0} [hidden]{display:none!important}
 .timeline{display:flex;height:18px;overflow:hidden;border-radius:5px;background:#e7edf1;gap:1px;margin-top:10px}.timeline span{flex:1;min-width:0}.timeline .good{background:#17816c}.timeline .partial{background:#dca327}.timeline .poor{background:#c95747}.axis{display:flex;justify-content:space-between;color:#64748b;font-size:12px}.segment{margin-top:6px;text-align:left;font-size:14px}.caution{background:#fff2db!important;color:#744900}h3{font-size:16px;margin:15px 0 6px}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#526174}.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}select{width:100%;font:inherit;padding:10px;border:1px solid #bccbd6;border-radius:8px;background:white}#parts small{display:block;margin-top:-4px}#score{overflow-wrap:anywhere}
 input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid #bccbd6;border-radius:8px} .refrow{display:flex;gap:9px;align-items:center;border-top:1px solid #dce5eb;padding:8px 0}.refrow label{display:flex;gap:7px;align-items:flex-start;flex:1;min-width:0;margin:0;overflow-wrap:anywhere;font-size:14px}.refrow input{margin-top:4px;flex:none}.compact{width:auto;min-height:38px;padding:8px 12px;font-size:13px;flex:none}.refactions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.refscore{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #e4ebef;padding:7px 0;gap:6px;overflow-wrap:anywhere}.refscore span{flex:1;min-width:130px}.refscore strong{font-size:14px;color:#176659}
+.skeletonGrid07{display:grid;grid-template-columns:1fr 1fr;gap:10px}.skeletonGrid07 figure{margin:0;min-width:0}.skeletonGrid07 canvas{width:100%;height:auto;border:1px solid #dce6ec;border-radius:9px}.skeletonGrid07 figcaption{font-size:13px;font-weight:650;text-align:center}.skeletonGrid07 button{font-size:13px;padding:7px;min-height:40px}#pair07{width:100%;accent-color:#207b72;min-height:36px} .matrix07{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}.matrix07 td,.matrix07 th{padding:7px 3px;border-bottom:1px solid #dce5eb;text-align:left;overflow-wrap:anywhere;vertical-align:top}.matrix07 th{font-weight:650}.matrix07 thead th{color:#526174}.matrix07.versions td,.matrix07.versions th:not(:first-child){text-align:center}.matrix07.versions th:first-child{width:37%}.current07{font-weight:750;color:#176659;background:#eaf4f1}.loss07{color:#a44b17;font-weight:650}.good07{color:#176659}.warn07{color:#9a540c}.detail07{background:#f4f7f9;padding:8px 10px;border-radius:8px;margin:5px 0 10px}#keyList07{display:grid;gap:6px;margin:8px 0}.legend07{font-size:12px;color:#526174}.confidence07{font-weight:650}#parts strong{white-space:nowrap}
 </style></head><body><main>
-<header><h1>空手 形トレーナー <small>v0.6</small></h1><p>形の正確さ・緩急・キレを、見本と比較。</p><small>動画と骨格データは端末内で処理します。</small></header>
+<header><h1>空手 形トレーナー <small>v0.7</small></h1><p>形の正確さ・緩急・キレを、見本と比較。</p><small>動画と骨格データは端末内で処理します。</small></header>
 <noscript><section>JavaScriptが無効です。GitHub PagesのHTTPS URLをSafariで開いてください。</section></noscript>
 <section><h2>1. 見本動画・見本ライブラリ</h2>
-<p class="muted">同じ形の見本を選択してください。最大5件の骨格データを端末に保存できます。</p>
+<p class="muted">同じ形の見本を選択してください。異なる流派・形は別見本として登録してください。最大5件の骨格データを端末に保存できます。</p>
 <input id="a" type="file" accept="video/*,video/mp4,video/quicktime,.mp4,.mov,.m4v"><p><small id="infoa">MP4・MOV・M4Vを選択</small></p><video id="va" controls playsinline preload="metadata"></video>
 <label for="kata">形名・流派（任意）</label><input id="kata" type="text" maxlength="60" placeholder="例：平安初段・松濤館">
 <label><input id="save" type="checkbox" checked> 採点時に今回の見本の骨格データを保存</label>
 <button type="button" id="register" class="secondary" disabled>今回の見本を登録（採点せず保存）</button>
 <div id="saved"><h3>保存済み見本</h3><p id="savedInfo"></p><div class="refactions"><button id="selectAll" class="secondary compact" type="button">全選択</button><button id="selectNone" class="secondary compact" type="button">選択解除</button></div><div id="savedList"></div><small>チェックした見本と今回選択した動画を比較します。保存するのは解析データだけです。</small></div><p><small id="cacheState"></small></p></section>
 <section><h2>2. 練習動画</h2><input id="b" type="file" accept="video/*,video/mp4,video/quicktime,.mp4,.mov,.m4v"><p><small id="infob">MP4・MOV・M4Vを選択</small></p><video id="vb" controls playsinline preload="metadata"></video></section>
-<section><h2>3. 採点方法</h2><label for="scoringMode">採点モード</label><select id="scoringMode"><option value="basic">基礎技術重視（おすすめ）</option><option value="strict">流派・見本再現（審査対策）</option></select><small>基礎技術重視は関節角度を優先し体格・個人差を許容。見本再現は位置や緩急も厳しく比較します。</small><label for="angle">撮影角度</label><select id="angle"><option value="auto">自動補正（3D骨格優先・おすすめ）</option><option value="2d">見本と同じ方向で撮影（2D比較）</option></select><small>3D補正は身体の向きに対する動作を比較します。実際の演武方向・移動経路は評価できません。3D骨格が不足する場合は2Dに切り替わります。</small><p></p><button id="go" disabled>骨格を解析して採点する</button><p id="status" role="status" aria-live="polite">起動中… 反応しない場合はSafariのHTTPS URLで開いてください。</p><progress id="prog" max="1" value="0"></progress><small>AIモデル取得時に通信します。動画・骨格・採点結果の送信処理はありません。解析中は画面を開いたままにしてください。最大2400サンプルを解析し、動作対応付けは最大900点で比較します。見本数が多いほど採点に時間がかかります。切り出し再解析や長時間動画では時間がかかり、細かなキレの評価精度が低下する場合があります。</small></section>
-<section id="diagnostics" hidden><h2>骨格認識状況</h2><div class="legend"><span><b style="background:#17816c"></b>全身良好</span><span><b style="background:#dca327"></b>部分認識</span><span><b style="background:#c95747"></b>認識不足</span></div><div id="diagA"></div><div id="diagB"></div></section><section id="result" hidden><h2 id="resultHeading">見本との一致度</h2><div id="score"></div><p id="mode" class="muted"></p><p id="quality"></p><div id="parts"></div><hr><div id="refScores"></div><hr><div id="phaseTips"></div><hr><h2>見直しポイント</h2><div id="tips"></div><small>技のキレは速度変化の近似評価です。打撃力や気迫を測るものではなく、公式審判の採点ではありません。形の技名・流派の判別は行いません。</small></section>
-<section><h2>撮影のコツ</h2><p>横向きで全身を収め、左右にゆっくり追従してください。背景に人が少なく明るい場所がおすすめです。前後の余分な時間を切り取ってください。鏡像動画は避け、3〜600秒（10分）・通常速度・30fps以上を推奨します。MP4（H.264）が最も無難です。</p><small>保存済み見本はSafariのサイトデータに保存され、削除や容量制限で消える場合があります。完全オフライン版ではありません。</small></section>
+<section><h2>3. 採点方法</h2><label for="scoringMode">採点モード</label><select id="scoringMode"><option value="basic">基礎技術重視（おすすめ）</option><option value="strict">流派・見本再現（審査対策）</option></select><small>基礎技術重視は関節角度を優先し体格・個人差を許容。見本再現は位置や緩急も厳しく比較します。</small><label for="angle">撮影角度</label><select id="angle"><option value="auto">自動補正（3D骨格優先・おすすめ）</option><option value="2d">見本と同じ方向で撮影（2D比較）</option></select><small>3D補正は身体の向きに対する動作を比較します。実際の演武方向・移動経路は評価できません。3D骨格が不足する場合は2Dに切り替わります。</small><label for="sensitivity">姿勢の採点感度</label><select id="sensitivity"><option value="standard">標準（おすすめ）</option><option value="relaxed">個人差を広く許容</option><option value="precise">厳密</option></select><small>姿勢・角度の誤差許容のみを変更。緩急・キレには影響しません。</small><label><input id="verify07" type="checkbox" checked> v0.5・v0.6・v0.7を比較する（検証モード）</label><small>採用見本1件を旧方式でも採点します。追加の骨格解析は行いませんが、計算時間が増えます。</small><p></p><button id="go" disabled>骨格を解析して採点する</button><p id="status" role="status" aria-live="polite">起動中… 反応しない場合はSafariのHTTPS URLで開いてください。</p><progress id="prog" max="1" value="0"></progress><small>AIモデル取得時に通信します。動画・骨格・採点結果の送信処理はありません。解析中は画面を開いたままにしてください。最大2400サンプルを解析し、動作対応付けは最大900点で比較します。見本数が多いほど採点に時間がかかります。切り出し再解析や長時間動画では時間がかかり、細かなキレの評価精度が低下する場合があります。</small></section>
+<section id="diagnostics" hidden><h2>骨格認識状況</h2><div class="legend"><span><b style="background:#17816c"></b>全身良好</span><span><b style="background:#dca327"></b>部分認識</span><span><b style="background:#c95747"></b>認識不足</span></div><div id="diagA"></div><div id="diagB"></div></section><section id="result" hidden><h2 id="resultHeading">見本との一致度</h2><div id="score"></div><p id="mode" class="muted"></p><p id="quality"></p><div id="parts"></div><hr><div id="versions07" hidden><h2>採点方式の比較（検証）</h2><div id="versionTable07"></div><p id="versionNote07" class="muted"></p></div><hr><div id="skeleton07" hidden><h2>骨格を並べて確認</h2><p id="finishNote07" class="muted"></p><div class="skeletonGrid07"><figure><figcaption>見本</figcaption><canvas id="bonesA07" width="220" height="280" role="img" aria-label="見本の推定骨格"></canvas><button class="secondary" id="viewA07" type="button">見本動画で確認</button></figure><figure><figcaption>練習</figcaption><canvas id="bonesB07" width="220" height="280" role="img" aria-label="練習の推定骨格"></canvas><button class="secondary" id="viewB07" type="button">練習動画で確認</button></figure></div><p id="pairTime07"></p><label for="pair07">比較する対応姿勢（時系列）</label><input id="pair07" type="range" min="0" max="0" value="0"><p class="legend07">左側の手足：緑／右側：青／許容差超過：橙／補間：破線。身体中心の正規化骨格を同一倍率で平面表示しています。奥行き差は角度・位置の数値で評価します。</p><h3>関節・部位別の差と許容範囲</h3><div id="jointReason07"></div><h3>見直し候補</h3><div id="keyList07"></div></div><hr><div id="refScores"></div><hr><div id="phaseTips"></div><hr><h2>見直しポイント</h2><div id="tips"></div><small>信頼度は観測できた割合であり、推定骨格の正しさを保証しません。決めは推定候補であり、公式の技区分ではありません。技のキレは速度変化の近似評価です。打撃力や気迫を測るものではなく、公式審判の採点ではありません。形の技名・流派の判別は行いません。</small></section>
+<section><h2>撮影のコツ</h2><p>横向きで全身を収め、左右にゆっくり追従してください。背景に人が少なく明るい場所がおすすめです。前後の余分な時間を切り取ってください。鏡像動画は避け、3〜600秒（10分）・通常速度・30fps以上を推奨します。MP4（H.264）が最も無難です。</p><small>保存済み見本はSafariのサイトデータに保存され、削除や容量制限で消える場合があります。練習の骨格は再採点用にページ内メモリに保持し、練習ファイル変更・ページ終了で破棄します。完全オフライン版ではありません。</small></section>
 </main>
 <script type="module">
 // v0.6: preserves v0.5 raw landmarks; adds angle and phase comparison, multiple references.
@@ -253,7 +254,7 @@ function phaseDynamics(A,B,path,n,mode){
  items.push({score:enough?100*Math.exp(-rLoss/weight):null,coverage},{score:enough?100*Math.exp(-kLoss/weight):null,coverage});
  return {items,details,segments:cuts.length-1};
 }
-async function judge(a,b,same=false,prefer3D=true,modeId='basic'){
+async function judge06(a,b,same=false,prefer3D=true,modeId='basic'){
  const mode=MODES[modeId]||MODES.basic,weights=mode.weights;
  const qa=stats(a),qb=stats(b);if(Math.min(qa.usable,qb.usable)<.4)throw Error('部分骨格認識率が40%未満です。認識状況を確認してください');
  const key=chooseSpace(a,b,prefer3D),pa=prepare(a,key),pb=same?pa:prepare(b,key);
@@ -266,6 +267,229 @@ async function judge(a,b,same=false,prefer3D=true,modeId='basic'){
  const trust=total===null?'採点保留':full>=.8&&coverage>=.8&&totalWeight>.999?'通常評価':usable>=.6&&coverage>=.6?'注意付き評価':'参考評価';
  return {items:items.map(x=>({...x,score:x.score===null?null:Math.round(same?100:x.score)})),total,path:alignment.path,qa,qb,coverage,totalWeight,same,trust,key,filled:pa.filled+(same?0:pb.filled),weights,modeId,segments:dyn.segments,phases:dyn.details};
 }
+// v0.7: use the same ordered alignment and dynamics as v0.6.
+// Position, bone direction and joint flexion are distinct observed quantities.
+const SENS07={relaxed:{label:'個人差を広く許容',factor:1.5},standard:{label:'標準',factor:1},precise:{label:'厳密',factor:.65}};
+const JOINT_NAMES=['左上腕の向き','左前腕の向き','右上腕の向き','右前腕の向き','左太ももの向き','左すねの向き','右太ももの向き','右すねの向き','肩の傾き','腰の傾き','左体幹の傾き','右体幹の傾き','左ひじ','右ひじ','左ひざ','右ひざ','左肩','右肩','左股関節','右股関節'];
+const POINT_NAMES={11:'左肩',12:'右肩',13:'左ひじ',14:'右ひじ',15:'左手首',16:'右手首',23:'左腰',24:'右腰',25:'左ひざ',26:'右ひざ',27:'左足首',28:'右足首'};
+const RAD=180/Math.PI;
+function config07(modeId,sensitivity){
+ const basic=modeId!=='strict',factor=(SENS07[sensitivity]||SENS07.standard).factor;
+ return {posDead:(basic?.075:.035)*factor,dirDead:(basic?.175:.087)*factor,bendDead:(basic?.175:.087)*factor,
+ posMix:basic?.35:.52,bendMix:basic?.60:.46,finishMix:basic?.40:.45};
+}
+function compareFeatures07(a,b,cfg,observed=false){
+ const pos=new Map(),ang=new Map();
+ for(const j of groups[3]){
+ const x=a.f[j],y=b.f[j];if(!valid(x)||!valid(y)||observed&&(x[4]||y[4]))continue;
+ const diff=Math.hypot(x[0]-y[0],x[1]-y[1],x[3]-y[3]),dead=cfg.posDead;
+ pos.set(j,{j,diff,dead,loss:Math.min(2,Math.max(0,diff-dead)),interpolated:!!(x[4]||y[4])});
+ }
+ for(let k=0;k<20;k++){
+ const x=a.d[k],y=b.d[k];if(!x||!y||observed&&(x[3]||y[3]))continue;
+ // Directions use true included angle (radians); flexion uses angle difference.
+ const diff=k<12?2*Math.asin(clamp(delta(x,y,k)/2,0,1)):delta(x,y,k);
+ const dead=k<12?cfg.dirDead:cfg.bendDead;
+ // Convert orientation residual to a chord; flexion residual remains radians.
+ const excess=Math.max(0,diff-dead);
+ ang.set(k,{k,diff,dead,loss:k<12?2*Math.sin(excess/2):Math.min(2,excess),a:k>=12?x[0]:null,b:k>=12?y[0]:null,interpolated:!!(x[3]||y[3])});
+ }
+ return {pos,ang};
+}
+function avgLoss(xs){return xs.length?average(xs.map(x=>x.loss)):null}
+function mixAvailable(parts){
+ const ok=parts.filter(([x,w])=>x!==null&&w>0),weight=ok.reduce((s,x)=>s+x[1],0);
+ return weight?ok.reduce((s,[x,w])=>s+x*w,0)/weight:null;
+}
+function costs07(a,b,cfg,observed=false){
+ const {pos,ang}=compareFeatures07(a,b,cfg,observed);
+ return groups.map((g,i)=>{
+ const p=g.map(j=>pos.get(j)).filter(Boolean),dirs=AG[i].filter(k=>k<12),bends=AG[i].filter(k=>k>=12);
+ const d=dirs.map(k=>ang.get(k)).filter(Boolean),v=bends.map(k=>ang.get(k)).filter(Boolean);
+ const pp=p.length>=Math.ceil(g.length*.6)?avgLoss(p):null;
+ const dd=d.length>=Math.ceil(dirs.length*.6)&&dirs.length?avgLoss(d):null;
+ const vv=v.length>=Math.ceil(bends.length*.5)&&bends.length?avgLoss(v):null;
+ // Require sufficient angle support, not one visible joint.
+ const aa=d.length+v.length>=Math.ceil(AG[i].length*.5)?mixAvailable([[dd,bends.length?1-cfg.bendMix:1],[vv,cfg.bendMix]]):null;
+ return mixAvailable([[pp,cfg.posMix],[aa,1-cfg.posMix]]);
+ });
+}
+function uniqueLoss(path,n,g){
+ const a=new Map(),b=new Map();
+ for(const p of path){const v=p.c[g];if(v===null)continue;
+ for(const [m,k] of [[a,p.i],[b,p.j]]){const x=m.get(k)||[0,0];x[0]+=v;x[1]++;m.set(k,x)}}
+ const coverage=Math.min(a.size,b.size)/n;
+ return {coverage,loss:a.size&&b.size?(average([...a.values()].map(x=>x[0]/x[1]))+average([...b.values()].map(x=>x[0]/x[1])))/2:null};
+}
+function grid07(A,n){return Array.from({length:n},(_,i)=>A[Math.min(A.length-1,Math.floor((i+.5)*A.length/n))])}
+function finishPoints07(A,B,path,n){
+ // Candidate endpoints are inferred exclusively from reference motion, not selected by high similarity.
+ // A real preceding burst and lower observed speed near the end are required. No imaginary endpoints for static footage.
+ const av=activity(A,Math.min(600,A.length,B.length)),dur=(A[1].t-A[0].t)*A.length;
+ const raw=av.map(motionMean),cuts=segments(av,dur),map=mapFromPath(path,n);
+ const validMotion=raw.filter(x=>x!==null),globalPeak=quantile(validMotion,.75);
+ if(!validMotion.length||globalPeak<.15)return [];
+ const out=[];
+ for(let s=0;s<cuts.length-1;s++){
+ const lo=Math.floor(cuts[s]*A.length),hi=Math.min(A.length-1,Math.floor(cuts[s+1]*A.length));
+ const span=hi-lo;if(span<4)continue;
+ const tail=Math.max(lo+2,hi-Math.max(2,Math.round(span*.30)));
+ let p=-1,peak=-1;
+ for(let k=lo;k<tail;k++)if(raw[k]!==null&&raw[k]>peak){peak=raw[k];p=k}
+ if(p<0||peak<Math.max(.15,globalPeak*.65))continue;
+ // Average local activity around each candidate for robustness. Take last low-motion valley near boundary.
+ let end=-1,best=Infinity;
+ for(let k=tail;k<=hi;k++){
+ if(raw[k]===null)continue;
+ const vs=raw.slice(Math.max(lo,k-1),Math.min(hi+1,k+2)).filter(x=>x!==null);
+ if(vs.length<2)continue;const val=average(vs);
+ if(val<best){best=val;end=k}
+ }
+ if(end<0||best>peak*.55||end-p<2)continue;
+ const i=clamp(Math.floor((end+.5)*n/A.length),0,n-1);
+ const target=map((i+.5)/n)*n-.5;
+ // Choose a single pair from the fixed alignment closest to its midpoint. No matching by lowest loss.
+ const pair=path.filter(q=>q.i===i).reduce((pick,q)=>!pick||Math.abs(q.j-target)<Math.abs(pick.j-target)?q:pick,null);
+ if(!pair||out.some(q=>q.i===i||q.j===pair.j))continue;
+ out.push({...pair,segment:s+1});
+ }
+ return out;
+}
+function pose07(A,B,alignment,modeId,sensitivity){
+ const n=alignment.n,ga=grid07(A,n),gb=A===B?ga:grid07(B,n),cfg=config07(modeId,sensitivity);
+ const path=alignment.path.slice().reverse().sort((a,b)=>a.i-b.i||a.j-b.j).map(p=>({...p,c:costs07(ga[p.i],gb[p.j],cfg),observed:costs07(ga[p.i],gb[p.j],cfg,true)}));
+ const finishes=finishPoints07(A,B,path,n).map(p=>({...p,c:costs07(ga[p.i],gb[p.j],cfg,true)}));
+ const items=groups.map((_,g)=>{
+ const all=uniqueLoss(path,n,g),observed=uniqueLoss(path.map(p=>({...p,c:p.observed})),n,g);
+ const end=finishes.map(p=>p.c[g]).filter(v=>v!==null),endCoverage=finishes.length?end.length/finishes.length:0;
+ const use=all.coverage>=.4&&end.length>=2&&endCoverage>=.6;
+ const loss=use?mixAvailable([[all.loss,1-cfg.finishMix],[average(end),cfg.finishMix]]):all.loss;
+ const penalty=g===3?Math.max(0,path.length/n-1-.14)*.7:0;
+ const coverage=use?(1-cfg.finishMix)*all.coverage+cfg.finishMix*endCoverage:all.coverage;
+ const measured=use?(1-cfg.finishMix)*observed.coverage+cfg.finishMix*endCoverage:observed.coverage;
+ return {score:all.coverage<.4||loss===null?null:100*Math.exp(-1.4*(loss+penalty)),coverage,measured,
+ continuous:all.coverage<.4?null:Math.round(100*Math.exp(-1.4*(all.loss+penalty))),
+ finish:use?Math.round(100*Math.exp(-1.4*average(end))):null,endCount:end.length,finishWeight:use?cfg.finishMix:0,endCoverage};
+ });
+ return {items,path,finishes,ga,gb,cfg};
+}
+function total07(items,weights,qa,qb,same){
+ const totalWeight=items.reduce((s,x,i)=>s+(x.score===null?0:weights[i]),0),coverage=items.reduce((s,x,i)=>s+x.coverage*weights[i],0);
+ const enough=totalWeight>=.70-1e-9&&items.slice(0,4).filter(x=>x.score!==null).length>=2;
+ const total=enough?(same?100:Math.round(items.reduce((s,x,i)=>s+(x.score??0)*weights[i],0)/totalWeight)):null;
+ // No 'normal' label when one component has low observed comparison support.
+ const full=Math.min(qa.full,qb.full),usable=Math.min(qa.usable,qb.usable);
+ const trust=total===null?'採点保留':full>=.8&&coverage>=.8&&totalWeight>.999&&items.every(x=>(x.measured??x.coverage)>=.8)?'通常評価':usable>=.6&&coverage>=.6?'注意付き評価':'参考評価';
+ return {total,coverage,totalWeight,trust};
+}
+async function judge(a,b,same=false,prefer3D=true,modeId='basic',sensitivity='standard'){
+ const mode=MODES[modeId]||MODES.basic,weights=mode.weights,qa=stats(a),qb=stats(b);
+ if(Math.min(qa.usable,qb.usable)<.4)throw Error('部分骨格認識率が40%未満です。認識状況を確認してください');
+ const key=chooseSpace(a,b,prefer3D),pa=prepare(a,key),pb=same?pa:prepare(b,key);
+ const A=pa.seq.map(descriptor),B=same?A:pb.seq.map(descriptor);
+ const alignment=await align06(A,B,mode),dyn=phaseDynamics(A,B,alignment.path,alignment.n,mode);
+ const p=pose07(A,B,alignment,modeId,sensitivity),items=p.items.concat(dyn.items.map(x=>({...x,measured:x.coverage})));
+ const totals=total07(items,weights,qa,qb,same);
+ const rounded=xs=>xs.map(x=>({...x,score:x.score===null?null:Math.round(same?100:x.score)}));
+ // Keep a v0.6 baseline calculated from the very same preparation, alignment and phase dynamics.
+ const oldItems=alignment.items.concat(dyn.items);
+ const oldWeight=oldItems.reduce((s,x,i)=>s+(x.score===null?0:weights[i]),0);
+ const oldCoverage=oldItems.reduce((s,x,i)=>s+x.coverage*weights[i],0);
+ const oldEnough=oldWeight>=.70-1e-9&&oldItems.slice(0,4).filter(x=>x.score!==null).length>=2;
+ const v06={items:rounded(oldItems),total:oldEnough?(same?100:Math.round(oldItems.reduce((s,x,i)=>s+(x.score??0)*weights[i],0)/oldWeight)):null,coverage:oldCoverage,weights};
+ return {...totals,...p,items:rounded(items),qa,qb,same,key,filled:pa.filled+(same?0:pb.filled),weights,modeId,sensitivity,segments:dyn.segments,phases:dyn.details,v06};
+}
+function confidence07(it){
+ const n=it.measured??it.coverage;
+ return it.score===null?'評価外':n>=.8?'高':n>=.6?'中':'低';
+}
+
+// Actual v0.5 scorer, wrapped to avoid global naming collisions.
+const legacy05=(()=>{
+const weights=[.2,.2,.15,.15,.15,.15];
+function costs(a,b){
+ return groups.map(g=>{let sum=0,n=0;for(const j of g){const x=a?.[j],y=b?.[j];if(!valid(x)||!valid(y))continue;
+ sum+=Math.min(2,Math.max(0,Math.hypot(x[0]-y[0],x[1]-y[1],x[3]-y[3])-POSE_DEAD));n++}
+ return n>=Math.ceil(g.length*.6)?sum/n:null});
+}
+function dynamicVectors(seq){
+ const ids=[13,14,15,16,25,26,27,28],n=seq.length,dt=1/n;
+ return seq.map((r,i)=>ids.map(j=>{
+ const a=seq[i-1]?.f?.[j],b=r.f?.[j],c=seq[i+1]?.f?.[j];
+ if(!valid(a)||!valid(b)||!valid(c)||a[4]||b[4]||c[4])return null;
+ return [Math.hypot(c[0]-a[0],c[1]-a[1],c[3]-a[3])/(2*dt), Math.hypot(c[0]-2*b[0]+a[0],c[1]-2*b[1]+a[1],c[3]-2*b[3]+a[3])/(dt*dt)];
+ }));
+}
+function rhythm(a,b){
+ const A=dynamicVectors(a),B=a===b?A:dynamicVectors(b),rows=[];
+ for(let i=1;i<A.length-1;i++){const pairs=A[i].map((x,j)=>x&&B[i][j]?[x,B[i][j]]:null).filter(Boolean);if(pairs.length>=4)rows.push(pairs)}
+ const coverage=rows.length/Math.max(1,a.length-2);
+ return [0,1].map(k=>{
+ if(coverage<.4)return {score:null,coverage};
+ const ref=rows.map(p=>average(p.map(x=>x[0][k]))),trial=rows.map(p=>average(p.map(x=>x[1][k])));
+ const scale=Math.max(k===0?.15:1,average(ref));
+ const loss=average(ref.map((x,i)=>Math.min(3,Math.max(0,Math.abs(x-trial[i])/scale-DYN_DEAD))));
+ return {score:100*Math.exp(-loss),coverage};
+ });
+}
+function poseScores(path,n){
+ return groups.map((_,g)=>{
+ // Unique coverage of both sequences prevents one observable frame being used repeatedly.
+ const vals=[],aa=new Set(),bb=new Set(),byA=new Map(),byB=new Map();
+ for(const p of path){const v=p.c[g];if(v===null)continue;aa.add(p.i);bb.add(p.j);vals.push(v);
+ if(!byA.has(p.i))byA.set(p.i,[]);if(!byB.has(p.j))byB.set(p.j,[]);byA.get(p.i).push(v);byB.get(p.j).push(v)}
+ const coverage=Math.min(aa.size,bb.size)/n;
+ if(coverage<.4)return {score:null,coverage};
+ const loss=(average([...byA.values()].map(average))+average([...byB.values()].map(average)))/2;
+ return {score:100*Math.exp(-1.4*loss),coverage};
+ });
+}
+async function compare(a,b){
+ if(a.length!==b.length)throw Error('解析グリッドが一致しません');
+ const n=a.length;
+ if(a===b){const path=a.map((r,i)=>({i,j:i,t:r.t,ref:r.t,c:costs(r.f,r.f)}));return {path,items:poseScores(path,n)}}
+ // Keep DTW predecessor bytes only; two rolling cost rows. Yield to Safari periodically.
+ const w=n+1,band=Math.ceil(n*.25),prev=new Uint8Array(w*w);
+ let prior=new Float64Array(w).fill(Infinity),row=new Float64Array(w);prior[0]=0;
+ for(let i=1;i<=n;i++){
+ row.fill(Infinity);
+ for(let j=Math.max(1,i-band);j<=Math.min(n,i+band);j++){
+ const vals=costs(a[i-1].f,b[j-1].f),c=vals.reduce((s,x,g)=>s+(x===null?.65:x)*poseWeights[g],0);
+ const diagonal=prior[j-1],up=prior[j]+.04,left=row[j-1]+.04;
+ const q=diagonal<=up&&diagonal<=left?0:up<=left?1:2;
+ row[j]=c+(q===0?diagonal:q===1?up:left);prev[i*w+j]=q;
+ }
+ [prior,row]=[row,prior];if(i%32===0)await new Promise(r=>setTimeout(r,0));
+ }
+ if(!Number.isFinite(prior[n]))throw Error('動作の対応付けに失敗しました');
+ let i=n,j=n;const path=[];
+ while(i&&j){const c=costs(a[i-1].f,b[j-1].f);path.push({i:i-1,j:j-1,t:b[j-1].t,ref:a[i-1].t,c});const q=prev[i*w+j];if(q!==2)i--;if(q!==1)j--}
+ return {path,items:poseScores(path,n)};
+}
+async function judge(a,b,same=false,prefer3D=true){
+ const ka=stats(a),kb=stats(b);if(Math.min(ka.usable,kb.usable)<.4)throw Error('部分骨格認識率が40%未満です。下の認識状況を確認してください');
+ const key=chooseSpace(a,b,prefer3D),A=prepare(a,key),B=same?A:prepare(b,key);
+ const {items,path}=await compare(A.seq,B.seq);items.push(...rhythm(A.seq,B.seq));
+ const totalWeight=items.reduce((s,x,i)=>s+(x.score===null?0:weights[i]),0);
+ const coverage=items.reduce((s,x,i)=>s+x.coverage*weights[i],0);
+ const full=Math.min(ka.full,kb.full),usable=Math.min(ka.usable,kb.usable);
+ const enough=totalWeight>=.70-1e-9&&items.slice(0,4).filter(x=>x.score!==null).length>=2;
+ const total=same&&enough?100:enough?Math.round(items.reduce((s,x,i)=>s+(x.score??0)*weights[i],0)/totalWeight):null;
+ const trust=total===null?'採点保留':full>=.8&&coverage>=.8&&totalWeight>.999?'通常評価':usable>=.6&&coverage>=.6?'注意付き評価':'参考評価';
+ return {items:items.map(x=>({...x,score:x.score===null?null:Math.round(same?100:x.score)})),total,path,qa:ka,qb:kb,coverage,totalWeight,same,trust,key,filled:A.filled+(same?0:B.filled)};
+}
+
+return {judge};
+})();
+async function compare05raw(a,b,same,prefer3D){
+ // v0.5 originally sampled both videos at the reference's count. Downsample the same raw data
+ // to the smaller available grid, never manufacture new landmarks or run a second inference.
+ const n=Math.min(a.length,b.length);
+ const aa=a.length===n?a:grid07(a,n),bb=same?aa:b.length===n?b:grid07(b,n);
+ const r=await legacy05.judge(aa,bb,same,prefer3D);
+ return {...r,weights:[.2,.2,.15,.15,.15,.15],n,resampled:a.length!==b.length};
+}
+
 function pickBest(results){
  const order={'通常評価':3,'注意付き評価':2,'参考評価':1,'採点保留':0};
  return results.filter(x=>x.result).sort((a,b)=>Number(!!b.result.same&&b.result.total!==null)-Number(!!a.result.same&&a.result.total!==null)||(order[b.result.trust]||0)-(order[a.result.trust]||0)||(b.result.total??-1)-(a.result.total??-1)||b.result.coverage-a.result.coverage)[0]||null;
@@ -288,12 +512,12 @@ async function fingerprint(file,notify=()=>{}){
 // END CORE
 const $=id=>document.getElementById(id);
 const LIMIT=5,POOL='references-v06';
-let model,urls={},dbPromise,records=[],selected=new Set(),busy=false,previewHash=null;
+let model,urls={},dbPromise,records=[],selected=new Set(),busy=false,previewHash=null,lastTrial=null;
 function db(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open('karate-trainer-v04',1);req.onupgradeneeded=()=>req.result.createObjectStore('reference');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('別のタブを閉じてください'))});return dbPromise}
 async function cacheGet(key){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('reference','readonly'),r=tx.objectStore('reference').get(key);tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('保存読み込みが中断されました'))})}
 async function cachePool(pool,migrate=false){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('reference','readwrite'),s=tx.objectStore('reference');s.put(pool,POOL);if(migrate)s.delete('latest');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('保存が中断されました'))})}
 function validRecord(r){return !!(r&&r.version===VERSION&&typeof r.hash==='string'&&typeof r.name==='string'&&Number.isFinite(r.duration)&&r.duration>=3&&r.duration<=600&&Array.isArray(r.seq)&&r.seq.length===sampleCount(r.duration))}
-function hideResults(){$('result').hidden=true;$('diagnostics').hidden=true}
+function hideResults(){$('result').hidden=true;$('diagnostics').hidden=true;$('skeleton07').hidden=true;$('versions07').hidden=true;$('pair07').oninput=null;$('viewA07').onclick=null;$('viewB07').onclick=null;for(const id of ['keyList07','jointReason07','versionTable07','tips','phaseTips'])$(id).replaceChildren()}
 function refreshRefs(){
  const list=$('savedList');list.replaceChildren();$('savedInfo').textContent=records.length+' / '+LIMIT+' 件登録済み・'+selected.size+' 件選択';
  if(!records.length){const p=document.createElement('p');p.className='muted';p.textContent='保存済みの見本はありません。';list.append(p)}
@@ -309,10 +533,10 @@ function refreshRefs(){
  row.append(lab,del);list.append(row);
  }
 }
-function setBusy(v){busy=v;for(const id of ['go','a','b','save','angle','scoringMode','register','kata','selectAll','selectNone'])$(id).disabled=v;refreshRefs()}
+function setBusy(v){busy=v;for(const id of ['go','a','b','save','angle','scoringMode','sensitivity','verify07','register','kata','selectAll','selectNone'])$(id).disabled=v;refreshRefs()}
 $('selectAll').onclick=()=>{selected=new Set(records.map(r=>r.hash));refreshRefs();hideResults()};
 $('selectNone').onclick=()=>{selected.clear();refreshRefs();hideResults()};
-$('angle').onchange=hideResults;$('scoringMode').onchange=hideResults;
+$('angle').onchange=hideResults;$('scoringMode').onchange=hideResults;$('sensitivity').onchange=hideResults;$('verify07').onchange=hideResults;
 async function initCache(){
  try{
  const pool=await cacheGet(POOL);
@@ -333,7 +557,7 @@ async function persistRecord(record){
 }
 for(const [i,v] of [['a','va'],['b','vb']]){
  const input=$(i),video=$(v),info=$('info'+i);
- input.onchange=()=>{video.pause();video.removeAttribute('src');video.load();if(urls[i])URL.revokeObjectURL(urls[i]);delete urls[i];hideResults();if(i==='a')previewHash=null;
+ input.onchange=()=>{video.pause();video.removeAttribute('src');video.load();if(urls[i])URL.revokeObjectURL(urls[i]);delete urls[i];hideResults();if(i==='a')previewHash=null;else lastTrial=null;
  const f=input.files[0];if(!f){info.textContent='動画を選択してください';return}info.textContent=f.name+'：読み込み中…';video.src=urls[i]=URL.createObjectURL(f);video.load()};
  video.addEventListener('loadedmetadata',()=>{info.textContent=(input.files[0]?.name||'動画')+'：'+video.duration.toFixed(1)+'秒 / '+video.videoWidth+'×'+video.videoHeight});
  video.addEventListener('error',()=>{if(input.files[0])info.textContent='再生できません。MP4（H.264）に変換して再試行してください。'});
@@ -353,7 +577,7 @@ $('register').onclick=async()=>{
  try{
  const r=await fileRef(f,0,.97);showDiagnostics(r.seq,'diagA','見本','va');
  if(stats(r.seq).usable<.4)throw Error('見本の部分骨格認識率が40%未満です。');
- const self=await judge(r.seq,r.seq,true,true,'basic');if(self.total===null)throw Error('見本の評価可能項目が少なすぎます。');
+ const self=await judge06(r.seq,r.seq,true,true,'basic');if(self.total===null)throw Error('見本の評価可能項目が少なすぎます。');
  $('cacheState').textContent=await persistRecord(r);$('a').value='';$('prog').value=1;$('status').textContent='見本登録完了。練習動画を選択してください。';
  }catch(e){$('status').textContent='見本を登録できませんでした：'+errorText(e)}
  finally{setBusy(false)}
@@ -480,7 +704,7 @@ function render(result,refPreview){
  $('resultHeading').textContent=result.trust==='通常評価'?'見本との一致度':result.total===null?'評価項目が不足しています':'参考得点（認識できた範囲）';
  $('score').replaceChildren(document.createTextNode(result.total===null?'採点保留':result.total+' '));
  if(result.total!==null){const span=document.createElement('span');span.textContent='/ 100';$('score').append(span)}
- $('mode').textContent=MODES[result.modeId].label+'｜'+(result.same&&result.total!==null?'同一ファイル（全内容一致）：100点。認識できなかった項目は評価外。':result.key==='w'?'3D骨格で撮影方向の違いを軽減（身体に対する手足の位置を比較）。':'2D骨格で比較（撮影方向の違いは補正できません）。');
+ $('mode').textContent=MODES[result.modeId].label+'・姿勢感度 '+(SENS07[result.sensitivity]||SENS07.standard).label+'｜'+(result.same&&result.total!==null?'同一ファイル（全内容一致）：100点。認識できなかった項目は評価外。':result.key==='w'?'3D骨格で撮影方向の違いを軽減（身体に対する手足の位置を比較）。':'2D骨格で比較（撮影方向の違いは補正できません）。');
  const q=$('quality');q.className=result.trust==='通常評価'?'':'caution';
  q.textContent=result.trust+'｜比較カバー率 '+Math.round(result.coverage*100)+'% ／ 評価できた配点 '+Math.round(result.totalWeight*100)+'点分。';
  if(result.total===null)q.textContent+=' 評価項目が不足しているため、総合得点は表示しません。';
@@ -490,8 +714,9 @@ function render(result,refPreview){
  const p=document.createElement('p'),a=document.createElement('span'),b=document.createElement('strong'),bar=document.createElement('progress');
  a.textContent=names[i]+'（'+Math.round(weights[i]*100)+'点配分）';
  b.textContent=it.score===null?'評価外':it.score+'点';p.append(a,b);$('parts').append(p);
- const c=document.createElement('small');c.textContent='比較可能 '+Math.round(it.coverage*100)+'%';$('parts').append(c);
+ const c=document.createElement('small');c.textContent='比較可能 '+Math.round(it.coverage*100)+'% ／ 信頼度 '+confidence07(it)+'（補間除外 '+Math.round((it.measured??it.coverage)*100)+'%）';c.className='confidence07 '+(confidence07(it)==='高'?'good07':'warn07');$('parts').append(c);
  if(it.score!==null){bar.max=100;bar.value=it.score;$('parts').append(bar)}
+ if(i<4&&it.score!==null){const d=document.createElement('div');d.className='detail07 muted';d.textContent='全動作 '+label07(it.continuous)+'｜'+(it.finishWeight?'決め '+label07(it.finish)+'（'+it.endCount+'/'+result.finishes.length+'件、'+Math.round(it.finishWeight*100)+'%配分）':'決め：有効候補が少なく配分なし');$('parts').append(d)}
  });
  $('tips').replaceChildren();const used=[];
  if(!result.same){const ranked=result.path.map(p=>({...p,max:Math.max(0,...p.c.filter(x=>x!==null))})).filter(p=>p.max>.04).sort((a,b)=>b.max-a.max);
@@ -517,6 +742,87 @@ function renderPhase(result,refDuration,trialDuration,refPreview){
  if(!ranked.length){const p=document.createElement('p');p.textContent=result.phases.length?'比較できた区間に大きな差は検出されませんでした。':'比較できる動作区間が不足しています。';div.append(p)}
  for(const x of ranked){const b=document.createElement('button');b.className='secondary segment';b.textContent='練習 '+(x.start*trialDuration).toFixed(1)+'〜'+(x.end*trialDuration).toFixed(1)+'秒｜緩急 '+x.rhythm+'・キレ '+x.kire+'点';b.onclick=()=>{$('vb').pause();$('vb').currentTime=x.start*trialDuration;if(refPreview){$('va').pause();$('va').currentTime=x.refStart*refDuration}$('vb').scrollIntoView({behavior:'smooth',block:'center'})};div.append(b)}
 }
+function label07(x){return x===null||x===undefined?'—':x+'点'}
+function add07(parent,tag,t,cls=''){const el=document.createElement(tag);el.textContent=t;if(cls)el.className=cls;parent.append(el);return el}
+function draw07(canvas,r,extent,flag){
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#f2f6f8';ctx.fillRect(0,0,w,h);
+ const scale=Math.min((w-34)/(2*extent.x),(h-35)/(extent.maxY-extent.minY||1));
+ const point=j=>[w/2+r.f[j][0]*scale,18+(r.f[j][1]-extent.minY)*scale];
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;
+ for(let k=0;k<BONES.length;k++){
+ const [a,b]=BONES[k];if(!valid(r.f[a])||!valid(r.f[b]))continue;
+ const interp=r.f[a][4]||r.f[b][4];ctx.strokeStyle=flag.bones.has(k)?'#bc531c':k===0||k===1||k===4||k===5||k===10?'#267c70':k===2||k===3||k===6||k===7||k===11?'#3265a0':'#748395';
+ ctx.setLineDash(interp?[5,5]:[]);ctx.beginPath();ctx.moveTo(...point(a));ctx.lineTo(...point(b));ctx.stroke();
+ }
+ ctx.setLineDash([]);
+ for(const j of groups[3]){
+ if(!valid(r.f[j]))continue;const [x,y]=point(j);ctx.beginPath();ctx.arc(x,y,flag.joints.has(j)?6:4,0,2*Math.PI);ctx.fillStyle=flag.joints.has(j)?'#bc531c':r.f[j][4]?'#a2aab2':'#24394b';ctx.fill();
+ }
+ ctx.font='12px sans-serif';ctx.fillStyle='#43566a';
+ for(const [j,label] of [[11,'左'],[12,'右']])if(valid(r.f[j])){const [x,y]=point(j);ctx.fillText(label,clamp(x-6,0,w-18),Math.max(12,y-12))}
+}
+function renderSkeleton07(result,refPreview){
+ const div=$('skeleton07');div.hidden=false;
+ const range=$('pair07'),keyList=$('keyList07'),reason=$('jointReason07'),time=$('pairTime07'),note=$('finishNote07');
+ const path=result.path,keys=result.finishes,keyMap=new Map(keys.map(k=>[k.i+':'+k.j,k]));
+ const indexed=new Map(path.map((p,i)=>[p.i+':'+p.j,i]));
+ range.min='0';range.max=String(path.length-1);range.step='1';
+ note.textContent=keys.length?'動きのピーク後に速度が落ちる箇所を'+keys.length+'件検出。十分な観測がある項目で決めの姿勢を'+Math.round(result.cfg.finishMix*100)+ '%の誤差重み（得点の単純平均ではありません）。':'十分な動き→停止の候補が検出できず、全動作の比較のみで採点しました。';
+ keyList.replaceChildren();
+ const ranked=keys.map(k=>({k,p:indexed.get(k.i+':'+k.j),loss:Math.max(0,...k.c.filter(v=>v!==null))})).filter(x=>x.p!==undefined).sort((a,b)=>b.loss-a.loss);
+ const selected=[];
+ for(const d of ranked){if(selected.some(x=>Math.abs(x.k.t-d.k.t)<.6))continue;selected.push(d);if(selected.length>=6)break}
+ // If endpoint observations are sparse, still offer the worst matched continuous pose.
+ if(!selected.length){const top=path.map((k,p)=>({k,p,loss:Math.max(0,...k.c.filter(v=>v!==null))})).sort((a,b)=>b.loss-a.loss)[0];if(top)selected.push(top)}
+ function update(index){
+ const p=path[clamp(index,0,path.length-1)];if(!p)return;
+ range.value=String(index);const a=result.ga[p.i],b=result.gb[p.j],key=keyMap.get(p.i+':'+p.j),obs=!!key;
+ const {pos,ang}=compareFeatures07(a,b,result.cfg,obs);
+ const flag={bones:new Set(),joints:new Set()};
+ for(const [k,x] of ang)if(x.loss>0){if(k<12)flag.bones.add(k);else flag.joints.add(BENDS[k-12][1])}
+ for(const [j,x] of pos)if(x.loss>0)flag.joints.add(j);
+ const points=[...groups[3].map(j=>a.f[j]),...groups[3].map(j=>b.f[j])].filter(valid);
+ const extent={x:Math.max(.75,...points.map(q=>Math.abs(q[0]))),minY:Math.min(-1.2,...points.map(q=>q[1])),maxY:Math.max(1.7,...points.map(q=>q[1]))};
+ draw07($('bonesA07'),a,extent,flag);draw07($('bonesB07'),b,extent,flag);
+ time.textContent='見本 '+p.ref.toFixed(2)+'秒 ／ 練習 '+p.t.toFixed(2)+'秒'+(obs?'｜技の決め候補':'｜対応姿勢');
+ $('viewA07').disabled=!refPreview;$('viewA07').onclick=()=>{$('va').pause();$('va').currentTime=p.ref;$('va').scrollIntoView({behavior:'smooth',block:'center'})};
+ $('viewB07').onclick=()=>{$('vb').pause();$('vb').currentTime=p.t;$('vb').scrollIntoView({behavior:'smooth',block:'center'})};
+ reason.replaceChildren();
+ const angles=[...ang.values()].sort((x,y)=>y.loss-x.loss);
+ const bad=angles.filter(x=>x.loss>1e-6);
+ if(!bad.length)add07(reason,'p',angles.length?'測定できた角度差は許容範囲内です。':'この時刻の角度は十分に観測できません。','muted');
+ else {
+ const table=document.createElement('table');table.className='matrix07';reason.append(table);
+ const head=document.createElement('thead');table.append(head);const tr=document.createElement('tr');head.append(tr);for(const t of ['関節・部位','見本 / 練習','角度差 / 許容'])add07(tr,'th',t);
+ const body=document.createElement('tbody');table.append(body);
+ for(const x of bad){const r=document.createElement('tr');body.append(r);add07(r,'td',JOINT_NAMES[x.k]+(x.interpolated?' ※':''));add07(r,'td',x.k>=12?Math.round(x.a*RAD)+'° / '+Math.round(x.b*RAD)+'°':'方向比較');add07(r,'td',(x.diff*RAD).toFixed(1)+'° / '+(x.dead*RAD).toFixed(1)+'°','loss07')}
+ }
+ const diffs=[...pos.values()].filter(x=>x.loss>1e-6).sort((x,y)=>y.loss-x.loss);
+ if(diffs.length)add07(reason,'p','位置の差（胴体長に対する割合、差 / 許容）：'+diffs.slice(0,5).map(x=>POINT_NAMES[x.j]+(x.interpolated?' ※':'')+' '+Math.round(x.diff*100)+'% / '+Math.round(x.dead*100)+'%').join('、'),'muted');
+ add07(reason,'small','角度 '+angles.length+'/20、位置 '+pos.size+'/12 比較可能。※は補間の影響あり。表示は当該姿勢の差で、集計全体の減点点数ではありません。'+(obs?' 決め評価では補間値を除外します。':''));
+ }
+ range.oninput=()=>update(Number(range.value));
+ for(const x of selected){
+ const button=add07(keyList,'button','練習 '+x.k.t.toFixed(1)+'秒｜'+(keyMap.has(x.k.i+':'+x.k.j)?'決め候補':'全動作')+'（見本 '+x.k.ref.toFixed(1)+'秒）','secondary segment');
+ button.type='button';button.onclick=()=>update(x.p);
+ }
+ update(selected[0]?.p??0);
+}
+function renderVersions07(result,legacy,error=''){
+ const div=$('versions07');div.hidden=false;const target=$('versionTable07');target.replaceChildren();
+ const table=document.createElement('table');table.className='matrix07 versions';target.append(table);
+ const head=document.createElement('thead');table.append(head);const tr=document.createElement('tr');head.append(tr);for(const t of ['評価','v0.5','v0.6','v0.7'])add07(tr,'th',t);
+ const body=document.createElement('tbody');table.append(body);
+ const versions=[legacy,result.v06,result];
+ function row(title,values){const r=document.createElement('tr');body.append(r);add07(r,'th',title);for(let i=0;i<3;i++)add07(r,'td',values[i],i===2?'current07':'')}
+ row('総合点',versions.map(x=>label07(x?.total)));
+ for(let i=0;i<6;i++)row(['腕','脚','上半身','全身','緩急','キレ'][i],versions.map(x=>label07(x?.items[i]?.score)));
+ row('比較カバー率',versions.map(x=>x?Math.round(x.coverage*100)+'%':'—'));
+ row('腕・脚 / 緩急・キレの配点',versions.map(x=>x?Math.round(x.weights[0]*100)+' / '+Math.round(x.weights[4]*100):'—'));
+ $('versionNote07').textContent='同じ保存骨格・同じ採用見本で比較。v0.5は旧固定配点'+(legacy?.resampled?'、サンプル数が異なるため少ない側のグリッドへ統一（旧版で別途解析した点数とは異なる場合あり）':'')+ (legacy&&legacy.key!==result.key?'、比較座標はv0.5が'+(legacy.key==='w'?'3D':'2D')+'、v0.6/0.7が'+(result.key==='w'?'3D':'2D'):'')+'。v0.6は現在の採点モード、v0.7は同モード・選択感度。動作の対応付けと緩急・キレはv0.6とv0.7で完全共通。'+(error?' v0.5の比較はできませんでした：'+error:'');
+}
+
 $('go').onclick=async()=>{
  const fa=$('a').files[0],fb=$('b').files[0],chosen=records.filter(x=>selected.has(x.hash));
  if(!fb||(!fa&&!chosen.length)){$('status').textContent='見本と練習動画を選択してください。';return}
@@ -530,24 +836,30 @@ $('go').onclick=async()=>{
  if(!refs.some(x=>x.hash===r.hash))refs.push(r);
  if(refs.length>LIMIT)throw Error('一度に比較する見本は最大'+LIMIT+'件です。保存済み見本のチェックを減らしてください。');
  if($('save').checked&&stats(r.seq).usable>=.4){
- try{const self=await judge(r.seq,r.seq,true,true,'basic');if(self.total!==null)$('cacheState').textContent=await persistRecord(r);else saveWarning='今回の見本は評価可能項目が少ないため保存しませんでした。'}catch(e){saveWarning='見本保存：'+errorText(e)}
+ try{const self=await judge06(r.seq,r.seq,true,true,'basic');if(self.total!==null)$('cacheState').textContent=await persistRecord(r);else saveWarning='今回の見本は評価可能項目が少ないため保存しませんでした。'}catch(e){saveWarning='見本保存：'+errorText(e)}
  }
  }
  const identical=refs.find(x=>x.hash===hb);
- const trialDuration=$('vb').duration,b=identical?identical.seq:await extract($('vb'),'練習',sampleCount(trialDuration),.43,.86);
+ const trialDuration=$('vb').duration,b=identical?identical.seq:lastTrial?.hash===hb?lastTrial.seq:await extract($('vb'),'練習',sampleCount(trialDuration),.43,.86);
+ lastTrial={hash:hb,seq:b};
  showDiagnostics(b,'diagB','練習','vb');
  if(stats(b).usable<.4)throw Error('練習の部分骨格認識率が40%未満です。');
- const candidates=[],mode=$('scoringMode').value,prefer3D=$('angle').value==='auto';
+ const candidates=[],mode=$('scoringMode').value,prefer3D=$('angle').value==='auto',sensitivity=$('sensitivity').value,verify=$('verify07').checked;
  for(let i=0;i<refs.length;i++){
  const record=refs[i];$('status').textContent='見本 '+(i+1)+' / '+refs.length+' と採点比較中…';$('prog').value=.86+.13*i/refs.length;await new Promise(r=>setTimeout(r,20));
- try{const result=await judge(record.seq,b,record.hash===hb,prefer3D,mode);candidates.push({record,result})}
+ try{const result=await judge(record.seq,b,record.hash===hb,prefer3D,mode,sensitivity);candidates.push({record,result})}
  catch(e){candidates.push({record,error:errorText(e)})}
  }
  const best=pickBest(candidates);
  if(!best){renderCompare(candidates,null);$('result').hidden=false;$('resultHeading').textContent='採点保留';$('score').textContent='—';$('mode').textContent='比較可能な見本がありません。';$('quality').textContent='認識状況を確認してください。';$('parts').replaceChildren();$('tips').replaceChildren();$('phaseTips').replaceChildren();throw Error('比較できる見本がありません。')}
  const refPreview=previewHash===best.record.hash&&!!$('va').src;
  showDiagnostics(best.record.seq,'diagA','採用見本：'+best.record.name,refPreview?'va':null);
- render(best.result,refPreview);renderCompare(candidates,best);renderPhase(best.result,best.record.duration,trialDuration,refPreview);
+ let legacy=null,legacyError='';
+ if(verify){$('status').textContent='検証モード：v0.5の旧採点を計算中…';$('prog').value=.97;await new Promise(r=>setTimeout(r,20));
+ try{legacy=await compare05raw(best.record.seq,b,best.result.same,prefer3D)}catch(e){legacyError=errorText(e)}
+ }
+ render(best.result,refPreview);renderCompare(candidates,best);renderPhase(best.result,best.record.duration,trialDuration,refPreview);renderSkeleton07(best.result,refPreview);
+ if(verify)renderVersions07(best.result,legacy,legacyError);
  $('prog').value=1;$('status').textContent=(best.result.total===null?'解析完了（総合得点は保留）':'解析完了')+(saveWarning?'｜'+saveWarning:'');
  }catch(e){$('status').textContent='採点できませんでした：'+errorText(e);if(!$('diagnostics').hidden)$('diagnostics').scrollIntoView({behavior:'smooth'})}
  finally{setBusy(false)}
